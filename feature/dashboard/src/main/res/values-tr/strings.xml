@@ -33,4 +33,6 @@
     <string name="dashboard_error_not_found">Hizmette bulunamadı; hesap kimliğini kontrol edin</string>
     <string name="dashboard_error_no_credentials">Kullanımı okumak için kimlik bilgilerini ekleyin</string>
     <string name="dashboard_error_other">Yenileme başarısız oldu</string>
+    <string name="dashboard_actions">Eylemler</string>
+    <string name="dashboard_section_other">Diğer bağlantılar</string>
 </resources>

@@ -33,4 +33,6 @@
     <string name="dashboard_error_not_found">Not found on the service; check the account ID</string>
     <string name="dashboard_error_no_credentials">Add credentials to read usage</string>
     <string name="dashboard_error_other">Refresh failed</string>
+    <string name="dashboard_actions">Actions</string>
+    <string name="dashboard_section_other">Other connections</string>
 </resources>

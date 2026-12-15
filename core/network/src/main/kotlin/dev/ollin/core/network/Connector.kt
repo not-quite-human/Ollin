@@ -42,6 +42,13 @@ interface Connector {
 
     /** Read-only usage for every limit key of [id] the API can report. Never billable. */
     suspend fun fetchUsage(id: ConnectorId, credentials: Credentials, now: Instant): Result<List<MetricReading>>
+
+    /** Resources with the actions currently possible on each. Read-only call. */
+    suspend fun resources(id: ConnectorId, credentials: Credentials): Result<List<ServiceResource>> = Result.success(emptyList())
+
+    /** Runs one confirmed write action. Callers must have shown a confirmation first. */
+    suspend fun perform(id: ConnectorId, credentials: Credentials, resourceId: String, action: ActionKind): Result<ActionOutcome> =
+        Result.failure(ConnectorError.NotAvailable())
 }
 
 /**
@@ -59,3 +66,17 @@ data class MetricReading(
     /** Overrides the config's reset (e.g. a billing period end reported by the API). */
     val resetAt: Instant? = null,
 )
+
+/** Write actions. Every one runs only after the user confirms it in a dialog; never in the background. */
+enum class ActionKind { REDEPLOY, SUSPEND, RESUME, RESTORE, UPDATE_DNS }
+
+/** Something on the service the user can act on (a site, a service, a project, a subdomain). */
+data class ServiceResource(
+    val id: String,
+    /** The user's own name for it on the service; never a service brand. */
+    val label: String,
+    val actions: List<ActionKind>,
+)
+
+/** What an action did, for the result message. */
+enum class ActionOutcome { DONE, NO_CHANGE }

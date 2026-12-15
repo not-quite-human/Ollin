@@ -58,9 +58,9 @@ Versions live in `gradle/libs.versions.toml` (Dependabot bumps them; never by ha
 - `:core:security` – `CredentialStore` (Tink AES256-GCM, Android Keystore master key, encrypted blobs in DataStore `credentials`, connection id as associated data).
 - `:core:network` – `Connector` contract, `ConnectorError`, `connectorCall` (status → typed error), `HttpClients` (HTTPS only, redacting debug logger), `NetworkModule`.
 - `:core:data` – repositories (settings DataStore, limits: bundled + newer remote copy, connections, metrics cache), `buildUsageItems`, `ConnectorRegistry` (Hilt `Set<Connector>` multibinding), `UsageRefresher`, `RefreshWorker` + `RefreshScheduler`, `RemoteLimitsUpdater`, `DataWiper`.
-- `:connector:{cloudflare,render,neon,supabase,gemini}` – read-only connectors bound with `@IntoSet`; fixtures in `src/test/resources`.
-- `:feature:{dashboard,setup,settings,credentials}` – screens + ViewModels + `*Destination` routes and `*Graph()` builders.
-- Planned: `:feature:alerts`, `:widget`, `:connector:duckdns`.
+- `:connector:{cloudflare,render,neon,supabase,gemini,duckdns}` – connectors bound with `@IntoSet`: read-only usage, plus `resources()` / `perform()` for confirmed write actions; fixtures in `src/test/resources`.
+- `:feature:{dashboard,setup,settings,credentials,actions}` – screens + ViewModels + `*Destination` routes and `*Graph()` builders.
+- Planned: `:feature:alerts`, `:widget`.
 - `build-logic/convention` – plugins `ollin.android.{application,library,compose,feature}`, `ollin.{hilt,room,jvm.library,roborazzi,brand}`; tasks `brandCheck`, `copyLimitsToAssets`.
 
 ## Conventions

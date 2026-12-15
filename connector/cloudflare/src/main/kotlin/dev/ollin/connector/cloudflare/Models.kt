@@ -21,7 +21,11 @@ internal data class ResultInfo(
 )
 
 @Serializable
-internal data class PagesProject(val name: String)
+internal data class PagesProject(
+    val name: String,
+    /** Most recent production deployment. */
+    @SerialName("canonical_deployment") val canonicalDeployment: Deployment? = null,
+)
 
 @Serializable
 internal data class Deployment(

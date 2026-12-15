@@ -1,1 +1,1 @@
-{"success":true,"errors":[],"messages":[],"result":[{"name":"site-a"},{"name":"site-b"}],"result_info":{"page":1,"per_page":100,"count":2,"total_count":2,"total_pages":1}}
+{"success":true,"errors":[],"messages":[],"result":[{"name":"site-a","canonical_deployment":{"id":"d1","created_on":"2026-12-14T10:00:00Z"}},{"name":"site-b"}],"result_info":{"page":1,"per_page":100,"count":2,"total_count":2,"total_pages":1}}

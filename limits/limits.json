@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "generatedAt": "2026-12-15",
   "connectors": [
     {
@@ -36,7 +36,8 @@
           }
         ],
         "scopes": [
-          "Account > Cloudflare Pages > Read"
+          "Account > Cloudflare Pages > Read",
+          "Account > Cloudflare Pages > Edit (optional, only for Redeploy)"
         ],
         "createTokenUrl": "https://dash.cloudflare.com/profile/api-tokens"
       },
@@ -125,7 +126,8 @@
       "verifiedOn": "2026-12-15",
       "sourceUrls": [
         "https://developers.cloudflare.com/pages/platform/limits/",
-        "https://developers.cloudflare.com/api/pages/deployments/methods/list/"
+        "https://developers.cloudflare.com/api/pages/deployments/methods/list/",
+        "https://developers.cloudflare.com/api/pages/deployments/methods/retry/"
       ]
     },
     {
@@ -371,7 +373,10 @@
       "verifiedOn": "2026-12-15",
       "sourceUrls": [
         "https://render.com/docs/free",
-        "https://api-docs.render.com/reference/list-services"
+        "https://api-docs.render.com/reference/list-services",
+        "https://api-docs.render.com/reference/create-deploy",
+        "https://api-docs.render.com/reference/suspend-service-1",
+        "https://api-docs.render.com/reference/resume-service-1"
       ]
     },
     {
@@ -596,7 +601,8 @@
           }
         ],
         "scopes": [
-          "projects:read"
+          "projects:read",
+          "projects:write (optional, only for Restore)"
         ],
         "createTokenUrl": "https://supabase.com/dashboard/account/tokens"
       },
@@ -686,7 +692,8 @@
       "sourceUrls": [
         "https://supabase.com/pricing",
         "https://supabase.com/docs/guides/platform/free-project-pausing",
-        "https://supabase.com/docs/reference/api/v1-list-all-projects"
+        "https://supabase.com/docs/reference/api/v1-list-all-projects",
+        "https://supabase.com/docs/reference/api/v1-restore-a-project"
       ]
     },
     {

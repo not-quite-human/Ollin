@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -15,6 +17,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,21 +33,33 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.ollin.core.data.usage.UsageItem
 import dev.ollin.core.designsystem.component.OllinIcons
 import dev.ollin.core.designsystem.component.OllinPullToRefresh
 import dev.ollin.core.designsystem.component.OllinTopBar
 import dev.ollin.core.designsystem.component.SectionHeader
 import dev.ollin.core.designsystem.component.UsageCard
+import dev.ollin.core.designsystem.component.categoryLabel
 import dev.ollin.core.designsystem.component.currentLocale
 import dev.ollin.core.designsystem.theme.Spacing
 import dev.ollin.core.model.Connection
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun DashboardRoute(onAdd: () -> Unit, onCredentials: (Long) -> Unit, viewModel: DashboardViewModel = hiltViewModel()) {
+fun DashboardRoute(
+    onAdd: () -> Unit,
+    onCredentials: (Long) -> Unit,
+    onActions: (Long) -> Unit,
+    viewModel: DashboardViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    DashboardScreen(state, onAdd = onAdd, onDelete = viewModel::delete, onCredentials = onCredentials, onRefresh = viewModel::refresh)
+    DashboardScreen(
+        state,
+        onAdd = onAdd,
+        onDelete = viewModel::delete,
+        onCredentials = onCredentials,
+        onRefresh = viewModel::refresh,
+        onActions = onActions,
+    )
 }
 
 @Composable
@@ -54,6 +69,7 @@ fun DashboardScreen(
     onDelete: (Long) -> Unit,
     onCredentials: (Long) -> Unit = {},
     onRefresh: () -> Unit = {},
+    onActions: (Long) -> Unit = {},
 ) {
     var pendingDelete by remember { mutableStateOf<Connection?>(null) }
     Scaffold(topBar = {
@@ -87,11 +103,26 @@ fun DashboardScreen(
                         val firstOfConnection = state.items.distinctBy { it.connection.id }.toSet()
                         items(state.items, key = { "${it.connection.id}/${it.limit.key}" }) { item ->
                             UsageCard(usageCardState(item, state.zone, state.now, showError = item in firstOfConnection), trailing = {
-                                CardMenu(item, onCredentials = { onCredentials(item.connection.id) }, onRemove = {
-                                    pendingDelete =
-                                        item.connection
-                                })
+                                CardMenu(
+                                    item.connection,
+                                    onCredentials = { onCredentials(item.connection.id) },
+                                    onActions = { onActions(item.connection.id) },
+                                    onRemove = { pendingDelete = item.connection },
+                                )
                             })
+                        }
+                        if (state.otherConnections.isNotEmpty()) {
+                            item { SectionHeader(stringResource(R.string.dashboard_section_other)) }
+                            items(state.otherConnections, key = { "other/${it.connection.id}" }) { other ->
+                                OtherConnectionCard(other) {
+                                    CardMenu(
+                                        other.connection,
+                                        onCredentials = { onCredentials(other.connection.id) },
+                                        onActions = { onActions(other.connection.id) },
+                                        onRemove = { pendingDelete = other.connection },
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -115,11 +146,11 @@ fun DashboardScreen(
 }
 
 @Composable
-private fun CardMenu(item: UsageItem, onCredentials: () -> Unit, onRemove: () -> Unit) {
+private fun CardMenu(connection: Connection, onCredentials: () -> Unit, onActions: () -> Unit, onRemove: () -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
-            Icon(painterResource(OllinIcons.More), contentDescription = stringResource(R.string.dashboard_more, item.connection.nickname))
+            Icon(painterResource(OllinIcons.More), contentDescription = stringResource(R.string.dashboard_more, connection.nickname))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(
@@ -131,6 +162,14 @@ private fun CardMenu(item: UsageItem, onCredentials: () -> Unit, onRemove: () ->
                 },
             )
             DropdownMenuItem(
+                text = { Text(stringResource(R.string.dashboard_actions)) },
+                leadingIcon = { Icon(painterResource(OllinIcons.Refresh), contentDescription = null) },
+                onClick = {
+                    open = false
+                    onActions()
+                },
+            )
+            DropdownMenuItem(
                 text = { Text(stringResource(R.string.dashboard_delete)) },
                 leadingIcon = { Icon(painterResource(OllinIcons.Delete), contentDescription = null) },
                 onClick = {
@@ -138,6 +177,34 @@ private fun CardMenu(item: UsageItem, onCredentials: () -> Unit, onRemove: () ->
                     onRemove()
                 },
             )
+        }
+    }
+}
+
+@Composable
+private fun OtherConnectionCard(other: OtherConnection, trailing: @Composable () -> Unit) {
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.weight(1f).padding(Spacing.l),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    painterResource(OllinIcons.category(other.category)),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Column {
+                    Text(other.connection.nickname, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        categoryLabel(other.category),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            trailing()
         }
     }
 }

@@ -1,1 +1,5 @@
-[{"cursor":"s1","service":{"id":"srv-0001","name":"api","type":"web_service","suspended":"not_suspended"}}]
+[
+  {"cursor":"s1","service":{"id":"srv-0001","name":"api","type":"web_service","suspended":"not_suspended"}},
+  {"cursor":"s2","service":{"id":"srv-0002","name":"old-api","type":"web_service","suspended":"suspended"}},
+  {"cursor":"s3","service":{"id":"srv-0003","name":"site","type":"static_site","suspended":"not_suspended"}}
+]

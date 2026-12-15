@@ -94,6 +94,8 @@ private class FakeSettings : SettingsRepository {
 
     override suspend fun setBiometricLock(enabled: Boolean) = Unit
 
+    override suspend fun setAlerts(enabled: Boolean) = Unit
+
     override suspend fun setLimitsUrl(url: String?) = Unit
 
     override suspend fun clear() = Unit

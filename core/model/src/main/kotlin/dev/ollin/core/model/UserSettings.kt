@@ -11,6 +11,8 @@ data class UserSettings(
     val dynamicColor: Boolean = false,
     val contrast: Contrast = Contrast.STANDARD,
     val biometricLock: Boolean = false,
+    /** Off until the user turns it on (and grants the permission on Android 13+). */
+    val alerts: Boolean = false,
     /** null = the built-in default URL. */
     val limitsUrl: String? = null,
 ) {

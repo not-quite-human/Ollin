@@ -35,6 +35,8 @@ class SettingsViewModel
 
         fun setBiometricLock(enabled: Boolean) = launch { repository.setBiometricLock(enabled) }
 
+        fun setAlerts(enabled: Boolean) = launch { repository.setAlerts(enabled) }
+
         /** Returns false when the URL is not https; the screen shows an error then. */
         fun setLimitsUrl(url: String): Boolean {
             val trimmed = url.trim()

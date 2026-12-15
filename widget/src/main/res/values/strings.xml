@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Usage</string>
+    <string name="widget_description">Your connections closest to their limits, with reset countdowns.</string>
+    <string name="widget_empty">No connections yet. Tap to add one.</string>
+    <string name="widget_refresh_failed">Some refreshes failed. Tap to see.</string>
+    <string name="widget_percent">%1$d%%</string>
+    <string name="widget_updated">Updated %1$s</string>
+</resources>

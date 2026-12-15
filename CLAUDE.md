@@ -57,10 +57,11 @@ Versions live in `gradle/libs.versions.toml` (Dependabot bumps them; never by ha
 - `:core:database` – Room v2 (`connections`, `setup_progress`, `metrics`), auto-migrations, schemas in `core/database/schemas/`.
 - `:core:security` – `CredentialStore` (Tink AES256-GCM, Android Keystore master key, encrypted blobs in DataStore `credentials`, connection id as associated data).
 - `:core:network` – `Connector` contract, `ConnectorError`, `connectorCall` (status → typed error), `HttpClients` (HTTPS only, redacting debug logger), `NetworkModule`.
-- `:core:data` – repositories (settings DataStore, limits: bundled + newer remote copy, connections, metrics cache), `buildUsageItems`, `ConnectorRegistry` (Hilt `Set<Connector>` multibinding), `UsageRefresher`, `RefreshWorker` + `RefreshScheduler`, `RemoteLimitsUpdater`, `DataWiper`.
+- `:core:data` – repositories (settings DataStore, limits: bundled + newer remote copy, connections, metrics cache), `buildUsageItems`, `ConnectorRegistry` (Hilt `Set<Connector>` multibinding), `UsageRefresher` (+ `Set<RefreshListener>`), `RefreshWorker` + `RefreshScheduler`, `RemoteLimitsUpdater`, alerts, `DataWiper`.
 - `:connector:{cloudflare,render,neon,supabase,gemini,duckdns}` – connectors bound with `@IntoSet`: read-only usage, plus `resources()` / `perform()` for confirmed write actions; fixtures in `src/test/resources`.
 - `:feature:{dashboard,setup,settings,credentials,actions}` – screens + ViewModels + `*Destination` routes and `*Graph()` builders.
-- Planned: `:feature:alerts`, `:widget`.
+- `:feature:alerts` – `NotificationAlertNotifier` (channel, TR/EN text). Rules and dedup live in `:core:data` (`AlertRules`, `AlertChecker`).
+- `:widget` – Glance `UsageWidget` + receiver; redrawn by a `RefreshListener` after each refresh, never calls services itself.
 - `build-logic/convention` – plugins `ollin.android.{application,library,compose,feature}`, `ollin.{hilt,room,jvm.library,roborazzi,brand}`; tasks `brandCheck`, `copyLimitsToAssets`.
 
 ## Conventions

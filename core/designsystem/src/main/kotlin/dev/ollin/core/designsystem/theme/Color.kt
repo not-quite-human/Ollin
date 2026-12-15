@@ -240,3 +240,9 @@ internal val darkHighContrastScheme =
         surfaceContainerHigh = Color(0xFF3B3B3C),
         surfaceContainerHighest = Color(0xFF464748),
     )
+
+/** Standard-contrast schemes for surfaces outside Compose UI (the home-screen widget below API 31). */
+object OllinSchemes {
+    val light get() = lightScheme
+    val dark get() = darkScheme
+}

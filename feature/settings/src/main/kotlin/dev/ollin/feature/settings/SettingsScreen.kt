@@ -1,9 +1,13 @@
 package dev.ollin.feature.settings
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.biometric.BiometricManager
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -31,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.ollin.core.designsystem.component.OllinSegmentedChoice
@@ -57,6 +62,7 @@ fun SettingsRoute(
         onDynamicColor = viewModel::setDynamicColor,
         onContrast = viewModel::setContrast,
         onBiometricLock = viewModel::setBiometricLock,
+        onAlerts = viewModel::setAlerts,
         onWipe = { viewModel.wipeAll(onWiped) },
         onRefreshHours = viewModel::setRefreshHours,
         onLimitsUrl = viewModel::setLimitsUrl,
@@ -72,6 +78,7 @@ fun SettingsScreen(
     onDynamicColor: (Boolean) -> Unit,
     onContrast: (Contrast) -> Unit,
     onBiometricLock: (Boolean) -> Unit,
+    onAlerts: (Boolean) -> Unit,
     onWipe: () -> Unit,
     onRefreshHours: (Int) -> Unit,
     onLimitsUrl: (String) -> Boolean,
@@ -131,6 +138,9 @@ fun SettingsScreen(
                         .fillMaxWidth()
                         .padding(vertical = Spacing.s),
             )
+
+            SectionHeader(stringResource(R.string.settings_section_alerts))
+            AlertsToggle(settings.alerts, onAlerts)
 
             SectionHeader(stringResource(R.string.settings_section_language))
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -248,3 +258,23 @@ private fun contrastLabel(contrast: Contrast): String =
         Contrast.MEDIUM -> stringResource(R.string.settings_contrast_medium)
         Contrast.HIGH -> stringResource(R.string.settings_contrast_high)
     }
+
+/** Turning alerts on asks for the notification permission first on Android 13+. */
+@Composable
+private fun AlertsToggle(enabled: Boolean, onAlerts: (Boolean) -> Unit) {
+    val context = LocalContext.current
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> onAlerts(granted) }
+    val toggle: (Boolean) -> Unit = { on ->
+        val needsPermission =
+            on &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        if (needsPermission) permission.launch(Manifest.permission.POST_NOTIFICATIONS) else onAlerts(on)
+    }
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.settings_alerts)) },
+        supportingContent = { Text(stringResource(R.string.settings_alerts_summary)) },
+        trailingContent = { Switch(checked = enabled, onCheckedChange = null) },
+        modifier = Modifier.toggleable(enabled, role = Role.Switch, onValueChange = toggle),
+    )
+}

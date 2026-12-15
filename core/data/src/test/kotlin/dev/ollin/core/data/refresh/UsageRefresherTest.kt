@@ -59,6 +59,15 @@ class UsageRefresherTest {
                 }
         }
 
+    private var listenerCalls = 0
+    private val listener =
+        object : RefreshListener {
+            override suspend fun onRefreshed() {
+                listenerCalls++
+                error("listener failures must not break the refresh")
+            }
+        }
+
     private val refresher =
         UsageRefresher(
             connections = FakeConnections(connectionList),
@@ -67,6 +76,7 @@ class UsageRefresherTest {
             registry = ConnectorRegistry(setOf(connector)),
             metrics = MetricsRepository(FakeMetricDao(metricRows)),
             clock = Clock.fixed(now, ZoneOffset.UTC),
+            listeners = setOf(listener),
         )
 
     @Test
@@ -78,6 +88,7 @@ class UsageRefresherTest {
             assertEquals(1L, row.connectionId)
             assertEquals(42.0, row.value)
             assertEquals(now.toEpochMilli() to null, refreshResults[1])
+            assertEquals(1, listenerCalls)
         }
 
     @Test

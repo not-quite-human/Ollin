@@ -52,6 +52,8 @@ dependencies {
     implementation(project(":feature:setup"))
     implementation(project(":feature:credentials"))
     implementation(project(":feature:actions"))
+    implementation(project(":feature:alerts"))
+    implementation(project(":widget"))
     implementation(project(":connector:cloudflare"))
     implementation(project(":connector:render"))
     implementation(project(":connector:neon"))

@@ -32,12 +32,15 @@ class UsageRefresher
         private val registry: ConnectorRegistry,
         private val metrics: MetricsRepository,
         private val clock: Clock,
+        private val listeners: Set<@JvmSuppressWildcards RefreshListener>,
     ) {
         private val mutex = Mutex()
 
         suspend fun refreshAll(): RefreshSummary =
             mutex.withLock {
                 val outcomes = connections.connections.first().map { refresh(it) }
+                // A failing listener (e.g. no notification permission) must not fail the refresh.
+                listeners.forEach { runCatching { it.onRefreshed() } }
                 RefreshSummary(
                     refreshed = outcomes.count { it == Outcome.Refreshed },
                     failed = outcomes.count { it is Outcome.Failed },

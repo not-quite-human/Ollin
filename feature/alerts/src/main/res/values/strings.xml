@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_channel_name">Usage alerts</string>
+    <string name="alerts_channel_description">Limits that are nearly used up, resources about to expire, and rejected credentials.</string>
+    <string name="alert_warning">%1$s · %2$s: %3$d%% used</string>
+    <string name="alert_critical">%1$s · %2$s: %3$d%% used, very close to the limit</string>
+    <string name="alert_expiring">%1$s · %2$s: expires %3$s</string>
+    <string name="alert_pausing">%1$s: pauses for inactivity on %2$s</string>
+    <string name="alert_credentials">%1$s: credentials were rejected. Open the app and enter them again.</string>
+</resources>

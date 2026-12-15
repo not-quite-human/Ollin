@@ -45,4 +45,7 @@
     <string name="settings_wipe_title">Delete all data?</string>
     <string name="settings_wipe_body">Every connection, setting and saved key on this device is deleted and the encryption key is destroyed. Your accounts on the services are not touched. This cannot be undone.</string>
     <string name="settings_wipe_confirm">Delete everything</string>
+    <string name="settings_section_alerts">Alerts</string>
+    <string name="settings_alerts">Usage alerts</string>
+    <string name="settings_alerts_summary" formatted="false">Notify at 80% and 95% of a limit, 3 days before a resource expires, and when credentials are rejected. Checked after each refresh.</string>
 </resources>

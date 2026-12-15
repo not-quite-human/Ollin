@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_channel_name">Kullanım uyarıları</string>
+    <string name="alerts_channel_description">Neredeyse dolan limitler, süresi dolmak üzere olan kaynaklar ve reddedilen kimlik bilgileri.</string>
+    <string name="alert_warning">%1$s · %2$s: %%%3$d kullanıldı</string>
+    <string name="alert_critical">%1$s · %2$s: %%%3$d kullanıldı, sınıra çok yakın</string>
+    <string name="alert_expiring">%1$s · %2$s: %3$s tarihinde sona eriyor</string>
+    <string name="alert_pausing">%1$s: hareketsizlik nedeniyle %2$s tarihinde duraklatılır</string>
+    <string name="alert_credentials">%1$s: kimlik bilgileri reddedildi. Uygulamayı açıp yeniden girin.</string>
+</resources>

@@ -11,13 +11,18 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
 import dagger.multibindings.Multibinds
+import dev.ollin.core.data.alerts.AlertChecker
+import dev.ollin.core.data.alerts.AlertLog
+import dev.ollin.core.data.alerts.DataStoreAlertLog
 import dev.ollin.core.data.connections.ConnectionRepository
 import dev.ollin.core.data.connections.RoomConnectionRepository
 import dev.ollin.core.data.connector.ConnectorRegistry
 import dev.ollin.core.data.limits.AssetLimitsRepository
 import dev.ollin.core.data.limits.LimitsRepository
 import dev.ollin.core.data.limits.LimitsStore
+import dev.ollin.core.data.refresh.RefreshListener
 import dev.ollin.core.data.settings.DataStoreSettingsRepository
 import dev.ollin.core.data.settings.SettingsRepository
 import dev.ollin.core.network.Connector
@@ -41,6 +46,16 @@ abstract class DataModule {
 
     @Multibinds
     abstract fun connectors(): Set<Connector>
+
+    @Multibinds
+    abstract fun refreshListeners(): Set<RefreshListener>
+
+    @Binds
+    @IntoSet
+    abstract fun alertChecker(impl: AlertChecker): RefreshListener
+
+    @Binds
+    abstract fun alertLog(impl: DataStoreAlertLog): AlertLog
 
     companion object {
         @Provides

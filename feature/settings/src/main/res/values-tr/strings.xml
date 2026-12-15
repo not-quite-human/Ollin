@@ -45,4 +45,7 @@
     <string name="settings_wipe_title">Tüm veriler silinsin mi?</string>
     <string name="settings_wipe_body">Bu cihazdaki tüm bağlantılar, ayarlar ve kayıtlı anahtarlar silinir, şifreleme anahtarı yok edilir. Hizmetlerdeki hesaplarına dokunulmaz. Bu işlem geri alınamaz.</string>
     <string name="settings_wipe_confirm">Hepsini sil</string>
+    <string name="settings_section_alerts">Uyarılar</string>
+    <string name="settings_alerts">Kullanım uyarıları</string>
+    <string name="settings_alerts_summary" formatted="false">Limitin %80 ve %95\'ine gelince, bir kaynağın süresi dolmadan 3 gün önce ve kimlik bilgileri reddedilince bildir. Her yenilemeden sonra kontrol edilir.</string>
 </resources>

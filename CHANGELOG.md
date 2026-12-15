@@ -4,6 +4,13 @@ All notable changes to Ollin. Releases are created by `.github/workflows/android
 
 ## [Unreleased]
 
+### Phase 5 – Alerts and widget (2026-12-15)
+
+- Alert rules: 80% and 95% of a limit, expiry within 3 days, inactivity pause within 2 days, rejected credentials. Each condition notifies once while it holds and again only after it clears and comes back.
+- Notifications: own channel, nickname + category label only (tested against every `displayName`), tap opens the app. Off by default; the Settings switch asks for the notification permission on Android 13+.
+- Home-screen widget (Glance): connections closest to their limits with percent or countdown, warning/error colors, empty and refresh-failed states, responsive from 2×1 up; system colors on Android 12+, the graphite palette below. Redrawn after each refresh.
+- "Tüm verileri sil" also clears the alert history.
+
 ### Phase 4 – Confirmed actions (2026-12-15)
 
 - Connector contract: `resources()` (read-only list of what can be acted on, with the actions possible in its current state) and `perform()`.

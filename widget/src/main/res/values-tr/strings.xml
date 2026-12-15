@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Kullanım</string>
+    <string name="widget_description">Limitine en yakın bağlantılarınız ve sıfırlanma geri sayımları.</string>
+    <string name="widget_empty">Henüz bağlantı yok. Eklemek için dokunun.</string>
+    <string name="widget_refresh_failed">Bazı yenilemeler başarısız. Görmek için dokunun.</string>
+    <string name="widget_percent">%%%1$d</string>
+    <string name="widget_updated">Güncelleme: %1$s</string>
+</resources>

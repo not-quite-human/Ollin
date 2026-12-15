@@ -28,6 +28,8 @@ interface SettingsRepository {
 
     suspend fun setBiometricLock(enabled: Boolean)
 
+    suspend fun setAlerts(enabled: Boolean)
+
     suspend fun setLimitsUrl(url: String?)
 
     suspend fun clear()
@@ -54,6 +56,8 @@ class DataStoreSettingsRepository
 
         override suspend fun setBiometricLock(enabled: Boolean) = edit { it[Keys.biometricLock] = enabled }
 
+        override suspend fun setAlerts(enabled: Boolean) = edit { it[Keys.alerts] = enabled }
+
         override suspend fun setLimitsUrl(url: String?) {
             val trimmed = url?.trim().orEmpty()
             require(trimmed.isEmpty() || trimmed.startsWith("https://")) { "Limits URL must be https" }
@@ -72,6 +76,7 @@ class DataStoreSettingsRepository
             val dynamicColor = booleanPreferencesKey("dynamic_color")
             val contrast = stringPreferencesKey("contrast")
             val biometricLock = booleanPreferencesKey("biometric_lock")
+            val alerts = booleanPreferencesKey("alerts")
             val limitsUrl = stringPreferencesKey("limits_url")
         }
 
@@ -82,6 +87,7 @@ class DataStoreSettingsRepository
                 dynamicColor = this[Keys.dynamicColor] ?: false,
                 contrast = this[Keys.contrast]?.let { name -> Contrast.entries.firstOrNull { it.name == name } } ?: Contrast.STANDARD,
                 biometricLock = this[Keys.biometricLock] ?: false,
+                alerts = this[Keys.alerts] ?: false,
                 limitsUrl = this[Keys.limitsUrl],
             )
     }

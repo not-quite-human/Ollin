@@ -9,7 +9,7 @@
 
 - Three commits on `main` (template import + Claude/CI setup). No Gradle build, no app code, no PRs, no issues.
 - **`Android CI` is already red on `main`** (run on `831ae71`) because `GRADLE_TASKS` runs against a repo with no `gradlew`. Dependabot's Gradle update job fails for the same reason. Both are expected to turn green with Phase 1.
-- `android/.github/` and `common/.github/` + `common/data/` are leftover template copies. They differ from the root `.github/` (older `GRADLE_TASKS`, sample `data.json`) and are inert (GitHub only reads the root `.github/`). Being deleted in a separate `chore:` PR (decision D4).
+- `android/.github/` and `common/.github/` + `common/data/` are leftover template copies. They differ from the root `.github/` (older `GRADLE_TASKS`, sample `data.json`) and are inert (GitHub only reads the root `.github/`). Deleted in this PR as a separate `chore:` commit (decision D4).
 - Repo is **public**; GitHub Pages is not enabled yet (owner TODO §11).
 
 ---
@@ -215,7 +215,7 @@ Each phase: one PR, CHANGELOG updated, `/phase-report`.
 - **D1 Detekt: deferred.** No stable Detekt release is listed as compatible with Kotlin 2.5 / AGP 9.5; the only one that is (2.0.0-alpha.8) is an alpha and needs JDK 25 while CI runs JDK 17. Detekt comes back when a stable release supports the project's Kotlin. Because `detekt` is in CI's `GRADLE_TASKS`, Phase 1 includes a separate `ci:` PR that removes it from that line (CODEOWNERS review). No placeholder or no-op `detekt` task, which would fake a passing check.
 - **D2 Pages build count: estimate.** Counted from the deployments list and always labelled "Tahmin / Estimate".
 - **D3 Render instance hours: unknown.** No estimate; limit + countdown + link to the service's Billing page.
-- **D4 Template folders: delete.** `android/` and `common/` removed in their own `chore:` PR.
+- **D4 Template folders: delete.** `android/` and `common/` removed in a separate `chore:` commit on the plan PR.
 
 ## 10. Open questions
 

@@ -1,0 +1,31 @@
+# Tasarımı bilerek değiştirdiğinde: Roborazzi referans görüntülerini yeniden üret ve PR aç (elle).
+# OLLIN_BOT_TOKEN: yalnızca bu repoya, Contents + Pull requests yazma izni olan fine-grained token.
+# Token yoksa PR yine açılır ama CI'ı başlatmak için PR'ı bir kez kapatıp açman gerekir.
+
+name: Android screenshots
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-android
+      - run: ./gradlew recordRoborazziDebug
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.OLLIN_BOT_TOKEN || github.token }}
+          branch: chore/screenshots
+          title: 'chore: ekran görüntüsü referanslarını güncelle'
+          commit-message: 'chore: ekran görüntüsü referanslarını güncelle'
+          add-paths: '**/src/test/snapshots/**'
+          labels: screenshots
+          delete-branch: true

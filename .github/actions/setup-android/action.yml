@@ -1,0 +1,19 @@
+name: Setup Android build
+description: JDK 17 + Gradle (cache)
+inputs:
+  cache-read-only:
+    description: "true ise cache'e yazmaz (PR'lar ve imzalı derlemeler için)"
+    default: 'true'
+  java-version:
+    default: '17'                     # AGP 9.5 en az JDK 17 ister
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: ${{ inputs.java-version }}
+    - uses: gradle/actions/setup-gradle@v6
+      with:
+        cache-provider: basic           # varsayılan "enhanced" sağlayıcı kapalı kaynak; basic MIT lisanslı
+        cache-read-only: ${{ inputs.cache-read-only }}

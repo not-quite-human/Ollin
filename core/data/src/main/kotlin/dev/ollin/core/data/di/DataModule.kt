@@ -11,8 +11,11 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.Multibinds
 import dev.ollin.core.data.connections.ConnectionRepository
 import dev.ollin.core.data.connections.RoomConnectionRepository
+import dev.ollin.core.data.connector.Connector
+import dev.ollin.core.data.connector.ConnectorRegistry
 import dev.ollin.core.data.limits.AssetLimitsRepository
 import dev.ollin.core.data.limits.LimitsRepository
 import dev.ollin.core.data.settings.DataStoreSettingsRepository
@@ -32,7 +35,13 @@ abstract class DataModule {
     @Binds
     abstract fun connectionRepository(impl: RoomConnectionRepository): ConnectionRepository
 
+    @Multibinds
+    abstract fun connectors(): Set<Connector>
+
     companion object {
+        @Provides
+        fun connectorRegistry(connectors: Set<@JvmSuppressWildcards Connector>) = ConnectorRegistry(connectors)
+
         @Provides
         @Singleton
         fun clock(): Clock = Clock.systemUTC()

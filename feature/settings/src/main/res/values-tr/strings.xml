@@ -37,4 +37,12 @@
     <string name="licenses_font">Inter yazı tipi, SIL Open Font License 1.1</string>
     <string name="licenses_icons">Material Symbols, Apache License 2.0</string>
     <string name="licenses_libraries">Kütüphaneler</string>
+    <string name="settings_section_security">Güvenlik</string>
+    <string name="settings_biometric">Biyometrik kilit</string>
+    <string name="settings_biometric_summary">Bir anahtarı göstermeden önce parmak izi, yüz ya da ekran kilidi iste.</string>
+    <string name="settings_wipe">Tüm verileri sil</string>
+    <string name="settings_wipe_summary">Bu cihazdaki bağlantılar, ayarlar, kayıtlı anahtarlar ve şifreleme anahtarı.</string>
+    <string name="settings_wipe_title">Tüm veriler silinsin mi?</string>
+    <string name="settings_wipe_body">Bu cihazdaki tüm bağlantılar, ayarlar ve kayıtlı anahtarlar silinir, şifreleme anahtarı yok edilir. Hizmetlerdeki hesaplarına dokunulmaz. Bu işlem geri alınamaz.</string>
+    <string name="settings_wipe_confirm">Hepsini sil</string>
 </resources>

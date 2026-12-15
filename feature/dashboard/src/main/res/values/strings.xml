@@ -22,4 +22,5 @@
     <string name="dashboard_delete_body">This removes the connection and its saved progress from this device. Nothing changes on the service itself.</string>
     <string name="dashboard_delete_confirm">Remove</string>
     <string name="dashboard_cancel">Cancel</string>
+    <string name="dashboard_credentials">Credentials</string>
 </resources>

@@ -39,13 +39,13 @@ import dev.ollin.core.designsystem.theme.Spacing
 import dev.ollin.core.model.Connection
 
 @Composable
-fun DashboardRoute(onAdd: () -> Unit, viewModel: DashboardViewModel = hiltViewModel()) {
+fun DashboardRoute(onAdd: () -> Unit, onCredentials: (Long) -> Unit, viewModel: DashboardViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    DashboardScreen(state, onAdd = onAdd, onDelete = viewModel::delete)
+    DashboardScreen(state, onAdd = onAdd, onDelete = viewModel::delete, onCredentials = onCredentials)
 }
 
 @Composable
-fun DashboardScreen(state: DashboardUiState, onAdd: () -> Unit, onDelete: (Long) -> Unit) {
+fun DashboardScreen(state: DashboardUiState, onAdd: () -> Unit, onDelete: (Long) -> Unit, onCredentials: (Long) -> Unit = {}) {
     var pendingDelete by remember { mutableStateOf<Connection?>(null) }
     Scaffold(topBar = { OllinTopBar(stringResource(R.string.dashboard_title)) }) { padding ->
         when (state) {
@@ -66,7 +66,10 @@ fun DashboardScreen(state: DashboardUiState, onAdd: () -> Unit, onDelete: (Long)
                     item { SectionHeader(stringResource(R.string.dashboard_section_usage)) }
                     items(state.items, key = { "${it.connection.id}/${it.limit.key}" }) { item ->
                         UsageCard(usageCardState(item, state.zone, state.now), trailing = {
-                            CardMenu(item, onRemove = { pendingDelete = item.connection })
+                            CardMenu(item, onCredentials = { onCredentials(item.connection.id) }, onRemove = {
+                                pendingDelete =
+                                    item.connection
+                            })
                         })
                     }
                 }
@@ -90,13 +93,21 @@ fun DashboardScreen(state: DashboardUiState, onAdd: () -> Unit, onDelete: (Long)
 }
 
 @Composable
-private fun CardMenu(item: UsageItem, onRemove: () -> Unit) {
+private fun CardMenu(item: UsageItem, onCredentials: () -> Unit, onRemove: () -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
             Icon(painterResource(OllinIcons.More), contentDescription = stringResource(R.string.dashboard_more, item.connection.nickname))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.dashboard_credentials)) },
+                leadingIcon = { Icon(painterResource(OllinIcons.Key), contentDescription = null) },
+                onClick = {
+                    open = false
+                    onCredentials()
+                },
+            )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.dashboard_delete)) },
                 leadingIcon = { Icon(painterResource(OllinIcons.Delete), contentDescription = null) },

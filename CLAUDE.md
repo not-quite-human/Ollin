@@ -55,9 +55,10 @@ Versions live in `gradle/libs.versions.toml` (Dependabot bumps them; never by ha
 - `:core:limits` – limits.json model + `LimitsParser`, `ResetRule.nextReset`, `Countdown`.
 - `:core:designsystem` – theme (graphite schemes, Inter, `tabular()`), `Spacing`, `OllinIcons`, `UsageCard`, label helpers, wrappers for experimental M3 APIs (`OllinTopBar`, `OllinSegmentedChoice`).
 - `:core:database` – Room (`connections`, `setup_progress`), schemas in `core/database/schemas/`.
-- `:core:data` – repositories (settings DataStore, bundled limits asset, connections), `buildUsageItems`.
-- `:feature:{dashboard,setup,settings}` – screens + ViewModels + `*Destination` routes and `*Graph()` builders.
-- Planned: `:core:{network,security}`, `:feature:{credentials,alerts}`, `:widget`, `:connector:<name>`.
+- `:core:security` – `CredentialStore` (Tink AES256-GCM, Android Keystore master key, encrypted blobs in DataStore `credentials`, connection id as associated data).
+- `:core:data` – repositories (settings DataStore, bundled limits asset, connections), `buildUsageItems`, `Connector` interface + `ConnectorRegistry` (Hilt `Set<Connector>` multibinding), `DataWiper`.
+- `:feature:{dashboard,setup,settings,credentials}` – screens + ViewModels + `*Destination` routes and `*Graph()` builders.
+- Planned: `:core:network`, `:feature:alerts`, `:widget`, `:connector:<name>`.
 - `build-logic/convention` – plugins `ollin.android.{application,library,compose,feature}`, `ollin.{hilt,room,jvm.library,roborazzi,brand}`; tasks `brandCheck`, `copyLimitsToAssets`.
 
 ## Conventions
@@ -89,6 +90,8 @@ Run the full local check above (and the limits commands if `limits/` changed), r
 - Gradle fails on "no tests discovered" by default; Android test tasks set `failOnNoDiscoveredTests = false` because Hilt/KSP generate test sources.
 - `compileSdk` must be 37.1+ for Compose 1.13; set through `compileSdk { version = release(37) { minorApiLevel = 1 } }`.
 - Service names only in `limits/limits.json` (`displayName`) and connector code; `brandCheck` scans `src/main/res`.
+- Secret store file names (`ollin_keyset.xml`, `datastore/credentials.preferences_pb`) are repeated in `app/src/main/res/xml/*rules.xml`; `BackupRulesTest` keeps them in sync.
+- `MainActivity` is a `FragmentActivity` because `BiometricPrompt` needs one.
 - Screenshots: change design on purpose → `./gradlew recordRoborazziDebug`, look at the PNGs, commit them.
 
 <!-- TODO: add real gotchas here as you hit them (build quirks, flaky tests, API surprises). Keep each to one line. -->

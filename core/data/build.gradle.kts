@@ -6,7 +6,8 @@ plugins {
 dependencies {
     api(project(":core:model"))
     api(project(":core:limits"))
-    implementation(project(":core:database"))
+    api(project(":core:database"))
+    api(project(":core:security"))
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.coroutines.android)
 }

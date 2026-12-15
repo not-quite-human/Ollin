@@ -4,6 +4,14 @@ All notable changes to Ollin. Releases are created by `.github/workflows/android
 
 ## [Unreleased]
 
+### Phase 2 – Secure credentials (2026-12-15)
+
+- `:core:security`: credentials encrypted with Tink AES256-GCM; the keyset is wrapped by a non-exportable Android Keystore key. Blobs live in their own DataStore file, bound to the connection id as associated data. Both files are excluded from cloud backup and device transfer.
+- Credentials screen: `FLAG_SECURE`, masked fields, reveal behind BiometricPrompt / device credential when the biometric lock is on, save, Test (only on tap), delete with confirmation.
+- Settings: biometric lock toggle and "Tüm verileri sil" (Room, DataStore, credentials and the Keystore key) with confirmation.
+- Typed connector errors and the `Connector` / `ConnectorRegistry` contract; Test shows "not available" until connectors land.
+- Tests: encryption round trip, nothing readable at rest, no replay across connections, wipe, no token in log output, backup rules, masked UI.
+
 ### Phase 1 – Skeleton and automation fit (2026-12-15)
 
 - Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, `build-logic/` convention plugins, version catalog.

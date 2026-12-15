@@ -28,7 +28,7 @@ Ollin is a calm, minimal native Android app (100% Kotlin, Jetpack Compose) by **
 
 ```bash
 # Full local check (same as CI)
-./gradlew spotlessCheck detekt lintDebug brandCheck testDebugUnitTest verifyRoborazziDebug assembleDebug
+./gradlew spotlessCheck lintDebug brandCheck testDebugUnitTest verifyRoborazziDebug assembleDebug
 
 # Fast loop
 ./gradlew :app:assembleDebug

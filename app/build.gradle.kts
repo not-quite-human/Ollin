@@ -1,0 +1,48 @@
+plugins {
+    alias(libs.plugins.ollin.android.application)
+    alias(libs.plugins.ollin.android.compose)
+}
+
+android {
+    namespace = "dev.ollin.app"
+
+    defaultConfig {
+        applicationId = "dev.ollin"
+        // Versions come only from the release workflow (docs/ACTIONS.md §6); never bump by hand.
+        versionCode = System.getenv("APP_VERSION_CODE")?.toInt() ?: 1
+        versionName = System.getenv("APP_VERSION_NAME") ?: "0.0.0-dev"
+        buildConfigField("String", "LIMITS_URL", "\"${providers.gradleProperty("ollin.limitsUrl").get()}\"")
+    }
+
+    signingConfigs {
+        create("release") {
+            System.getenv("APP_KEYSTORE_PATH")?.let { path ->
+                storeFile = file(path)
+                storePassword = System.getenv("APP_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("APP_KEY_ALIAS")
+                keyPassword = System.getenv("APP_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (System.getenv("APP_KEYSTORE_PATH") != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+}
+
+dependencies {
+    implementation(project(":core:designsystem"))
+    implementation(project(":core:limits"))
+    implementation(libs.androidx.activity.compose)
+}

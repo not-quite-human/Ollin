@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ring (radius 18) open at the upper right: a simple "O" that suggests movement. -->
+    <path
+        android:pathData="M66.73,41.27 A18,18 0 1,0 72,54"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeColor="#3A444D"
+        android:fillColor="#00000000" />
+    <!-- Orbiting dot in the gap. -->
+    <path
+        android:pathData="M73,44 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0"
+        android:fillColor="#3A444D" />
+</vector>

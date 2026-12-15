@@ -4,6 +4,14 @@ All notable changes to Ollin. Releases are created by `.github/workflows/android
 
 ## [Unreleased]
 
+### Phase 4 – Confirmed actions (2026-12-15)
+
+- Connector contract: `resources()` (read-only list of what can be acted on, with the actions possible in its current state) and `perform()`.
+- Actions: redeploy a static site (retries the production deployment), redeploy / suspend / resume a web service, restore a paused Postgres project, point a dynamic-DNS subdomain at this device's IP. Each runs only after a dialog that says what will happen; nothing runs in the background.
+- Dynamic DNS connector: no "Test" call (the only API call changes the record); the token travels only in the HTTPS query string, which the logger never prints.
+- Actions screen per connection (overflow menu → Actions) with result snackbars and actionable errors (missing write permission, plan limit, rate limit). Connections without tracked limits get an "Other connections" section on the dashboard.
+- `limits.json` v2: optional write permissions listed in the setup guides; action endpoints added to `sourceUrls`.
+
 ### Phase 3 – Read-only connectors and background refresh (2026-12-15)
 
 - `:core:network`: Ktor client (OkHttp engine) that refuses non-HTTPS requests, timeouts, and a debug-only logger that prints method, host, path and status only (no headers, bodies or query strings). HTTP status → typed `ConnectorError` mapping.

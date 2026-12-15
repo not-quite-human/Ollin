@@ -1,6 +1,7 @@
 package dev.ollin.connector.render
 
 import dev.ollin.core.model.MetricSource
+import dev.ollin.core.network.ActionKind
 import dev.ollin.core.network.ConnectorError
 import dev.ollin.core.network.HttpClients
 import dev.ollin.core.security.Credentials
@@ -8,7 +9,9 @@ import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpRequestData
 import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.content.OutgoingContent
 import io.ktor.http.headersOf
 import kotlinx.coroutines.test.runTest
 import java.time.Instant
@@ -28,7 +31,12 @@ class RenderConnectorTest {
                 MockEngine { request ->
                     requests += request
                     val name = request.url.encodedPath.substringAfterLast('/')
-                    val body = if (status == HttpStatusCode.OK) javaClass.getResource("/render/$name.json")!!.readText() else "{}"
+                    val body =
+                        when {
+                            status != HttpStatusCode.OK -> "{}"
+                            request.method == HttpMethod.Post -> "{}"
+                            else -> javaClass.getResource("/render/$name.json")!!.readText()
+                        }
                     respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
                 },
             ),
@@ -61,5 +69,29 @@ class RenderConnectorTest {
         runTest {
             val error = connector(HttpStatusCode.Unauthorized).validate(RenderConnector.POSTGRES, credentials).exceptionOrNull()
             assertIs<ConnectorError.AuthExpired>(error)
+        }
+
+    @Test
+    fun webServicesOfferActionsByState() =
+        runTest {
+            val resources = connector().resources(RenderConnector.WEB_SERVICE, credentials).getOrThrow().associateBy { it.id }
+            assertEquals(setOf("srv-0001", "srv-0002"), resources.keys)
+            assertEquals(listOf(ActionKind.REDEPLOY, ActionKind.SUSPEND), resources.getValue("srv-0001").actions)
+            assertEquals(listOf(ActionKind.RESUME), resources.getValue("srv-0002").actions)
+        }
+
+    @Test
+    fun actionsPostToTheDocumentedPaths() =
+        runTest {
+            val c = connector()
+            c.perform(RenderConnector.WEB_SERVICE, credentials, "srv-0001", ActionKind.REDEPLOY).getOrThrow()
+            c.perform(RenderConnector.WEB_SERVICE, credentials, "srv-0001", ActionKind.SUSPEND).getOrThrow()
+            c.perform(RenderConnector.WEB_SERVICE, credentials, "srv-0002", ActionKind.RESUME).getOrThrow()
+            assertEquals(
+                listOf("/v1/services/srv-0001/deploys", "/v1/services/srv-0001/suspend", "/v1/services/srv-0002/resume"),
+                requests.map { it.url.encodedPath },
+            )
+            val body = (requests.first().body as OutgoingContent.ByteArrayContent).bytes().decodeToString()
+            assertTrue("do_not_clear" in body)
         }
 }

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="actions_title">Actions</string>
+    <string name="actions_back">Back</string>
+    <string name="actions_section">Actions, each one asks before it runs</string>
+    <string name="actions_retry">Try again</string>
+    <string name="actions_cancel">Cancel</string>
+    <string name="actions_none">There are no actions for this connection.</string>
+    <string name="actions_nothing_for_resource">Nothing to do here right now.</string>
+    <string name="actions_no_credentials">Add credentials for this connection first.</string>
+    <string name="actions_permission_note">Actions change things on the service and need a token with write permission. The setup guide lists the exact permission.</string>
+    <string name="actions_confirm_title">%1$s \"%2$s\"?</string>
+    <string name="action_redeploy">Redeploy</string>
+    <string name="action_suspend">Suspend</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_update_dns">Update IP address</string>
+    <string name="action_redeploy_body">\"%1$s\" is built and deployed again. The build counts toward the service\'s build allowance.</string>
+    <string name="action_suspend_body">\"%1$s\" stops serving requests until you resume it.</string>
+    <string name="action_resume_body">\"%1$s\" starts serving again. Its running time counts toward the monthly free hours.</string>
+    <string name="action_restore_body">The paused project \"%1$s\" is started again. It counts toward the active project limit; the service may refuse if the limit is reached.</string>
+    <string name="action_update_dns_body">\"%1$s\" is pointed at the public IP address this device is using right now.</string>
+    <string name="actions_result_done">Request sent for \"%2$s\" (%1$s)</string>
+    <string name="actions_result_no_change">\"%1$s\" already points at this IP address</string>
+    <string name="actions_error_auth">The token was rejected or lacks write permission. Check the permission in the setup guide.</string>
+    <string name="actions_error_rate_limited">Too many requests. Try again in a few minutes.</string>
+    <string name="actions_error_network">Couldn\'t reach the service.</string>
+    <string name="actions_error_service_down">The service is having problems. Try again later.</string>
+    <string name="actions_error_not_found">Not found on the service. It may have been deleted.</string>
+    <string name="actions_error_payment">The service refused because of the plan or its limits.</string>
+    <string name="actions_error_other">The action failed.</string>
+</resources>

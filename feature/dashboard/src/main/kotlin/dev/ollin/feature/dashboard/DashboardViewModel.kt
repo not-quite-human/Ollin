@@ -12,6 +12,7 @@ import dev.ollin.core.data.usage.MetricsRepository
 import dev.ollin.core.data.usage.UsageItem
 import dev.ollin.core.data.usage.buildUsageItems
 import dev.ollin.core.limits.LimitsConfig
+import dev.ollin.core.model.Category
 import dev.ollin.core.model.Connection
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +27,9 @@ import java.time.Instant
 import java.time.ZoneId
 import javax.inject.Inject
 
+/** A connection without usage cards, with its category for the label. */
+data class OtherConnection(val connection: Connection, val category: Category)
+
 sealed interface DashboardUiState {
     data object Loading : DashboardUiState
 
@@ -38,6 +42,8 @@ sealed interface DashboardUiState {
         val refreshing: Boolean = false,
         /** Oldest successful refresh across connections; null when one has never refreshed. */
         val lastRefresh: Instant? = null,
+        /** Connections whose category has no tracked limit (e.g. dynamic DNS): shown for their actions. */
+        val otherConnections: List<OtherConnection> = emptyList(),
     ) : DashboardUiState
 }
 
@@ -79,6 +85,13 @@ class DashboardViewModel
                         now = now,
                         refreshing = isRefreshing,
                         lastRefresh = oldestRefresh(b.connections),
+                        otherConnections =
+                            b.connections.mapNotNull { c ->
+                                b.config
+                                    .connector(c.connectorId)
+                                    ?.takeIf { it.limits.isEmpty() }
+                                    ?.let { OtherConnection(c, it.category) }
+                            },
                     )
                 }
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DashboardUiState.Loading)

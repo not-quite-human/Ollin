@@ -3,9 +3,12 @@ package dev.ollin.connector.cloudflare
 import dev.ollin.core.model.ConnectorId
 import dev.ollin.core.model.MetricSource
 import dev.ollin.core.network.AccountInfo
+import dev.ollin.core.network.ActionKind
+import dev.ollin.core.network.ActionOutcome
 import dev.ollin.core.network.Connector
 import dev.ollin.core.network.ConnectorError
 import dev.ollin.core.network.MetricReading
+import dev.ollin.core.network.ServiceResource
 import dev.ollin.core.network.connectorCall
 import dev.ollin.core.network.parseInstant
 import dev.ollin.core.network.required
@@ -59,6 +62,41 @@ class CloudflareConnector
                 MetricReading("projects", projects.size.toDouble(), MetricSource.API),
                 MetricReading("builds", builds.toDouble(), MetricSource.LOCAL_ESTIMATE),
             )
+        }
+
+        override suspend fun resources(id: ConnectorId, credentials: Credentials): Result<List<ServiceResource>> =
+            if (id != PAGES) {
+                Result.success(emptyList())
+            } else {
+                connectorCall {
+                    projects(credentials).map { project ->
+                        val canRedeploy = project.canonicalDeployment != null
+                        ServiceResource(project.name, project.name, if (canRedeploy) listOf(ActionKind.REDEPLOY) else emptyList())
+                    }
+                }
+            }
+
+        /** Redeploy = retry the current production deployment. Needs the "Pages Write" permission. */
+        override suspend fun perform(
+            id: ConnectorId,
+            credentials: Credentials,
+            resourceId: String,
+            action: ActionKind,
+        ): Result<ActionOutcome> {
+            if (id != PAGES || action != ActionKind.REDEPLOY) return Result.failure(ConnectorError.NotAvailable())
+            return connectorCall {
+                val account = credentials.required(ACCOUNT_ID).encodeURLPathPart()
+                val projectPath = "$BASE/accounts/$account/pages/projects/${resourceId.encodeURLPathPart()}"
+                val project: Envelope<PagesProject> = client.get(projectPath) { bearerAuth(credentials.required(TOKEN)) }.body()
+                val deployment = project.successOrThrow().canonicalDeployment ?: throw ConnectorError.NotFound()
+                val retried: Envelope<Deployment> =
+                    client
+                        .post("$projectPath/deployments/${deployment.id.encodeURLPathPart()}/retry") {
+                            bearerAuth(credentials.required(TOKEN))
+                        }.body()
+                retried.successOrThrow()
+                ActionOutcome.DONE
+            }
         }
 
         private suspend fun projects(credentials: Credentials): List<PagesProject> {

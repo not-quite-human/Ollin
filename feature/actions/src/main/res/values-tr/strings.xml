@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="actions_title">Eylemler</string>
+    <string name="actions_back">Geri</string>
+    <string name="actions_section">Eylemler, her biri çalışmadan önce onay ister</string>
+    <string name="actions_retry">Yeniden dene</string>
+    <string name="actions_cancel">Vazgeç</string>
+    <string name="actions_none">Bu bağlantı için eylem yok.</string>
+    <string name="actions_nothing_for_resource">Şu an yapılacak bir şey yok.</string>
+    <string name="actions_no_credentials">Önce bu bağlantının kimlik bilgilerini ekleyin.</string>
+    <string name="actions_permission_note">Eylemler hizmette değişiklik yapar ve yazma izni olan bir anahtar ister. Gereken izin kurulum rehberinde yazılı.</string>
+    <string name="actions_confirm_title">\"%2$s\": %1$s?</string>
+    <string name="action_redeploy">Yeniden dağıt</string>
+    <string name="action_suspend">Askıya al</string>
+    <string name="action_resume">Sürdür</string>
+    <string name="action_restore">Geri yükle</string>
+    <string name="action_update_dns">IP adresini güncelle</string>
+    <string name="action_redeploy_body">\"%1$s\" yeniden derlenip dağıtılır. Derleme, hizmetin derleme hakkından düşer.</string>
+    <string name="action_suspend_body">\"%1$s\" siz sürdürene kadar istekleri yanıtlamaz.</string>
+    <string name="action_resume_body">\"%1$s\" yeniden çalışmaya başlar. Çalışma süresi aylık ücretsiz saatlerden düşer.</string>
+    <string name="action_restore_body">Duraklatılmış \"%1$s\" projesi yeniden başlatılır. Etkin proje sınırına sayılır; sınır doluysa hizmet reddedebilir.</string>
+    <string name="action_update_dns_body">\"%1$s\", bu cihazın şu an kullandığı genel IP adresine yönlendirilir.</string>
+    <string name="actions_result_done">\"%2$s\" için istek gönderildi (%1$s)</string>
+    <string name="actions_result_no_change">\"%1$s\" zaten bu IP adresini gösteriyor</string>
+    <string name="actions_error_auth">Anahtar reddedildi ya da yazma izni yok. Kurulum rehberindeki izni kontrol edin.</string>
+    <string name="actions_error_rate_limited">Çok fazla istek. Birkaç dakika sonra yeniden deneyin.</string>
+    <string name="actions_error_network">Hizmete ulaşılamadı.</string>
+    <string name="actions_error_service_down">Hizmette bir sorun var. Daha sonra yeniden deneyin.</string>
+    <string name="actions_error_not_found">Hizmette bulunamadı. Silinmiş olabilir.</string>
+    <string name="actions_error_payment">Hizmet, plan veya sınırları nedeniyle reddetti.</string>
+    <string name="actions_error_other">Eylem başarısız oldu.</string>
+</resources>

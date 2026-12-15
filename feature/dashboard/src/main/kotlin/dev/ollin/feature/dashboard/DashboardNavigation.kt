@@ -6,6 +6,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object DashboardDestination
 
-fun NavGraphBuilder.dashboardGraph(onAdd: () -> Unit, onCredentials: (Long) -> Unit) {
-    composable<DashboardDestination> { DashboardRoute(onAdd = onAdd, onCredentials = onCredentials) }
+fun NavGraphBuilder.dashboardGraph(onAdd: () -> Unit, onCredentials: (Long) -> Unit, onActions: (Long) -> Unit) {
+    composable<DashboardDestination> { DashboardRoute(onAdd = onAdd, onCredentials = onCredentials, onActions = onActions) }
 }

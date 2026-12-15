@@ -18,6 +18,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import dev.ollin.app.R
 import dev.ollin.core.designsystem.component.OllinIcons
+import dev.ollin.feature.actions.ActionsDestination
+import dev.ollin.feature.actions.actionsGraph
 import dev.ollin.feature.credentials.CredentialsDestination
 import dev.ollin.feature.credentials.credentialsGraph
 import dev.ollin.feature.dashboard.DashboardDestination
@@ -62,12 +64,14 @@ fun OllinApp(versionName: String) {
             dashboardGraph(
                 onAdd = { navController.navigateTopLevel(AddConnectionDestination) },
                 onCredentials = { navController.navigate(CredentialsDestination(it)) },
+                onActions = { navController.navigate(ActionsDestination(it)) },
             )
             setupGraph(navController, onConnectionAdded = { id ->
                 navController.navigateTopLevel(DashboardDestination)
                 navController.navigate(CredentialsDestination(id))
             })
             credentialsGraph(navController)
+            actionsGraph(navController)
             settingsGraph(navController, versionName, onWiped = { navController.navigateTopLevel(DashboardDestination) })
         }
     }

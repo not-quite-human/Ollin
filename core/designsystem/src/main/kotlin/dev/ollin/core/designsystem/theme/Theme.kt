@@ -1,30 +1,59 @@
 package dev.ollin.core.designsystem.theme
 
+import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalContext
 
-// Neutral graphite placeholder; replaced by the full Material Theme Builder export in the design-system task.
-private val LightScheme =
-    lightColorScheme(
-        primary = Color(0xFF4A5560),
-        onPrimary = Color(0xFFFFFFFF),
-        surface = Color(0xFFF8F9FA),
-        onSurface = Color(0xFF191C1E),
-    )
+enum class ContrastLevel { STANDARD, MEDIUM, HIGH }
 
-private val DarkScheme =
-    darkColorScheme(
-        primary = Color(0xFFB4C0CC),
-        onPrimary = Color(0xFF1E2A33),
-        surface = Color(0xFF111416),
-        onSurface = Color(0xFFE1E2E4),
-    )
-
+/**
+ * Ollin's theme. The fixed graphite palette is the default so the look stays consistent and
+ * brand-neutral; dynamic color is opt-in (API 31+).
+ */
 @Composable
-fun OllinTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (darkTheme) DarkScheme else LightScheme, content = content)
+fun OllinTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    dynamicColor: Boolean = false,
+    contrast: ContrastLevel = ContrastLevel.STANDARD,
+    content: @Composable () -> Unit,
+) {
+    val scheme: ColorScheme =
+        when {
+            dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+                val context = LocalContext.current
+                if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            }
+
+            else -> {
+                fixedScheme(darkTheme, contrast)
+            }
+        }
+    val status =
+        when {
+            darkTheme && contrast == ContrastLevel.HIGH -> DarkHighContrastStatusColors
+            darkTheme -> DarkStatusColors
+            contrast == ContrastLevel.HIGH -> LightHighContrastStatusColors
+            else -> LightStatusColors
+        }
+    CompositionLocalProvider(LocalStatusColors provides status) {
+        MaterialTheme(colorScheme = scheme, typography = OllinTypography, content = content)
+    }
+}
+
+internal fun fixedScheme(dark: Boolean, contrast: ContrastLevel): ColorScheme =
+    when (contrast) {
+        ContrastLevel.STANDARD -> if (dark) darkScheme else lightScheme
+        ContrastLevel.MEDIUM -> if (dark) darkMediumContrastScheme else lightMediumContrastScheme
+        ContrastLevel.HIGH -> if (dark) darkHighContrastScheme else lightHighContrastScheme
+    }
+
+object OllinTheme {
+    val status: StatusColors
+        @Composable get() = LocalStatusColors.current
 }

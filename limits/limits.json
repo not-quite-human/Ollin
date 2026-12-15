@@ -1,0 +1,861 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-15",
+  "connectors": [
+    {
+      "id": "static-hosting.cf-pages",
+      "category": "STATIC_HOSTING",
+      "displayName": "Cloudflare Pages",
+      "requiresCard": false,
+      "urls": {
+        "signUp": "https://dash.cloudflare.com/sign-up",
+        "dashboard": "https://dash.cloudflare.com/",
+        "docs": "https://developers.cloudflare.com/pages/"
+      },
+      "credential": {
+        "fields": [
+          {
+            "key": "accountId",
+            "label": {
+              "tr": "Hesap kimliği",
+              "en": "Account ID"
+            },
+            "secret": false,
+            "hint": {
+              "tr": "Panelde hesabın genel bakış sayfasında görünür.",
+              "en": "Shown on the account overview page of the dashboard."
+            }
+          },
+          {
+            "key": "apiToken",
+            "label": {
+              "tr": "API anahtarı",
+              "en": "API token"
+            },
+            "secret": true
+          }
+        ],
+        "scopes": [
+          "Account > Cloudflare Pages > Read"
+        ],
+        "createTokenUrl": "https://dash.cloudflare.com/profile/api-tokens"
+      },
+      "setup": [
+        {
+          "id": "sign-up",
+          "title": {
+            "tr": "Hesap aç",
+            "en": "Create an account"
+          },
+          "body": {
+            "tr": "Hizmetin kendi sitesinde ücretsiz bir hesap aç. Ollin kayıt işlemini yapmaz; yalnızca sayfayı açar.",
+            "en": "Sign up for a free account on the service's own website. Ollin never signs you up; it only opens the page."
+          },
+          "link": "https://dash.cloudflare.com/sign-up"
+        },
+        {
+          "id": "create-token",
+          "title": {
+            "tr": "Salt okunur anahtar oluştur",
+            "en": "Create a read-only token"
+          },
+          "body": {
+            "tr": "Profil > API Tokens > Create Token > Custom token. Yalnızca şu izni ver: Account > Cloudflare Pages > Read. Hesap kaynağını yalnızca kendi hesabınla sınırla.",
+            "en": "Profile > API Tokens > Create Token > Custom token. Grant only: Account > Cloudflare Pages > Read. Limit the account resource to your own account."
+          },
+          "link": "https://dash.cloudflare.com/profile/api-tokens"
+        },
+        {
+          "id": "paste-token",
+          "title": {
+            "tr": "Ollin'e yapıştır",
+            "en": "Paste it into Ollin"
+          },
+          "body": {
+            "tr": "Değerleri Ollin'deki kimlik bilgisi ekranına yapıştır ve Test'e dokun. Anahtar yalnızca bu cihazda şifreli saklanır.",
+            "en": "Paste the values on Ollin's credentials screen and tap Test. The key is stored encrypted on this device only."
+          }
+        }
+      ],
+      "limits": [
+        {
+          "key": "builds",
+          "label": {
+            "tr": "Aylık derleme",
+            "en": "Builds per month"
+          },
+          "limit": 500,
+          "unit": "build",
+          "scope": "account",
+          "reset": {
+            "type": "MonthlyCalendar",
+            "zone": "UTC"
+          },
+          "source": "LOCAL_ESTIMATE"
+        },
+        {
+          "key": "concurrent-builds",
+          "label": {
+            "tr": "Eşzamanlı derleme",
+            "en": "Concurrent builds"
+          },
+          "limit": 1,
+          "unit": "build",
+          "scope": "account",
+          "reset": {
+            "type": "None"
+          },
+          "source": "UNKNOWN"
+        },
+        {
+          "key": "projects",
+          "label": {
+            "tr": "Proje",
+            "en": "Projects"
+          },
+          "limit": 100,
+          "unit": "project",
+          "scope": "account",
+          "reset": {
+            "type": "None"
+          },
+          "source": "API"
+        }
+      ],
+      "verifiedOn": "2026-12-15",
+      "sourceUrls": [
+        "https://developers.cloudflare.com/pages/platform/limits/",
+        "https://developers.cloudflare.com/api/pages/deployments/methods/list/"
+      ]
+    },
+    {
+      "id": "serverless.cf-workers",
+      "category": "SERVERLESS",
+      "displayName": "Cloudflare Workers",
+      "requiresCard": false,
+      "urls": {
+        "signUp": "https://dash.cloudflare.com/sign-up",
+        "dashboard": "https://dash.cloudflare.com/",
+        "docs": "https://developers.cloudflare.com/workers/"
+      },
+      "credential": {
+        "fields": [
+          {
+            "key": "accountId",
+            "label": {
+              "tr": "Hesap kimliği",
+              "en": "Account ID"
+            },
+            "secret": false,
+            "hint": {
+              "tr": "Panelde hesabın genel bakış sayfasında görünür.",
+              "en": "Shown on the account overview page of the dashboard."
+            }
+          },
+          {
+            "key": "apiToken",
+            "label": {
+              "tr": "API anahtarı",
+              "en": "API token"
+            },
+            "secret": true
+          }
+        ],
+        "scopes": [
+          "Account > Account Analytics > Read"
+        ],
+        "createTokenUrl": "https://dash.cloudflare.com/profile/api-tokens"
+      },
+      "setup": [
+        {
+          "id": "sign-up",
+          "title": {
+            "tr": "Hesap aç",
+            "en": "Create an account"
+          },
+          "body": {
+            "tr": "Hizmetin kendi sitesinde ücretsiz bir hesap aç. Ollin kayıt işlemini yapmaz; yalnızca sayfayı açar.",
+            "en": "Sign up for a free account on the service's own website. Ollin never signs you up; it only opens the page."
+          },
+          "link": "https://dash.cloudflare.com/sign-up"
+        },
+        {
+          "id": "create-token",
+          "title": {
+            "tr": "Analitik okuma anahtarı oluştur",
+            "en": "Create an analytics read token"
+          },
+          "body": {
+            "tr": "Profil > API Tokens > Create Token > Custom token. Yalnızca şu izni ver: Account > Account Analytics > Read.",
+            "en": "Profile > API Tokens > Create Token > Custom token. Grant only: Account > Account Analytics > Read."
+          },
+          "link": "https://dash.cloudflare.com/profile/api-tokens"
+        },
+        {
+          "id": "paste-token",
+          "title": {
+            "tr": "Ollin'e yapıştır",
+            "en": "Paste it into Ollin"
+          },
+          "body": {
+            "tr": "Değerleri Ollin'deki kimlik bilgisi ekranına yapıştır ve Test'e dokun. Anahtar yalnızca bu cihazda şifreli saklanır.",
+            "en": "Paste the values on Ollin's credentials screen and tap Test. The key is stored encrypted on this device only."
+          }
+        }
+      ],
+      "limits": [
+        {
+          "key": "requests",
+          "label": {
+            "tr": "Günlük istek",
+            "en": "Requests per day"
+          },
+          "limit": 100000,
+          "unit": "request",
+          "scope": "account",
+          "reset": {
+            "type": "Daily",
+            "zone": "UTC",
+            "time": "00:00"
+          },
+          "source": "API"
+        }
+      ],
+      "verifiedOn": "2026-12-15",
+      "sourceUrls": [
+        "https://developers.cloudflare.com/workers/platform/limits/",
+        "https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-workers-metrics/"
+      ]
+    },
+    {
+      "id": "ai-api.cf-workers-ai",
+      "category": "AI_API",
+      "displayName": "Cloudflare Workers AI",
+      "requiresCard": false,
+      "urls": {
+        "signUp": "https://dash.cloudflare.com/sign-up",
+        "dashboard": "https://dash.cloudflare.com/",
+        "docs": "https://developers.cloudflare.com/workers-ai/"
+      },
+      "credential": null,
+      "setup": [
+        {
+          "id": "sign-up",
+          "title": {
+            "tr": "Hesap aç",
+            "en": "Create an account"
+          },
+          "body": {
+            "tr": "Hizmetin kendi sitesinde ücretsiz bir hesap aç. Ollin kayıt işlemini yapmaz; yalnızca sayfayı açar.",
+            "en": "Sign up for a free account on the service's own website. Ollin never signs you up; it only opens the page."
+          },
+          "link": "https://dash.cloudflare.com/sign-up"
+        },
+        {
+          "id": "check-usage",
+          "title": {
+            "tr": "Kullanımı panelden izle",
+            "en": "Check usage on the dashboard"
+          },
+          "body": {
+            "tr": "Hizmetin API'si günlük kullanım verisini sağlamıyor. Ollin limiti ve sıfırlanma geri sayımını gösterir; güncel kullanım için panele bağlantı verir.",
+            "en": "The service's API does not provide daily usage. Ollin shows the limit and the reset countdown and links to the dashboard for current usage."
+          },
+          "link": "https://dash.cloudflare.com/"
+        }
+      ],
+      "limits": [
+        {
+          "key": "neurons",
+          "label": {
+            "tr": "Günlük nöron",
+            "en": "Neurons per day"
+          },
+          "limit": 10000,
+          "unit": "neuron",
+          "scope": "account",
+          "reset": {
+            "type": "Daily",
+            "zone": "UTC",
+            "time": "00:00"
+          },
+          "source": "UNKNOWN"
+        }
+      ],
+      "verifiedOn": "2026-12-15",
+      "sourceUrls": [
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+      ]
+    },
+    {
+      "id": "web-service.render",
+      "category": "WEB_SERVICE",
+      "displayName": "Render",
+      "requiresCard": false,
+      "urls": {
+        "signUp": "https://dashboard.render.com/register",
+        "dashboard": "https://dashboard.render.com/",
+        "docs": "https://render.com/docs/free",
+        "usage": "https://dashboard.render.com/billing"
+      },
+      "credential": {
+        "fields": [
+          {
+            "key": "apiKey",
+            "label": {
+              "tr": "API anahtarı",
+              "en": "API key"
+            },
+            "secret": true
+          }
+        ],
+        "scopes": [
+          "API key (workspace-wide; the service offers no narrower scope)"
+        ],
+        "createTokenUrl": "https://dashboard.render.com/u/settings#api-keys"
+      },
+      "setup": [
+        {
+          "id": "sign-up",
+          "title": {
+            "tr": "Hesap aç",
+            "en": "Create an account"
+          },
+          "body": {
+            "tr": "Hizmetin kendi sitesinde ücretsiz bir hesap aç. Ollin kayıt işlemini yapmaz; yalnızca sayfayı açar.",
+            "en": "Sign up for a free account on the service's own website. Ollin never signs you up; it only opens the page."
+          },
+          "link": "https://dashboard.render.com/register"
+        },
+        {
+          "id": "create-key",
+          "title": {
+            "tr": "API anahtarı oluştur",
+            "en": "Create an API key"
+          },
+          "body": {
+            "tr": "Account Settings > API Keys > Create API Key. Bu anahtarın kapsamı daraltılamıyor; yalnızca Ollin için ayrı bir anahtar oluştur ki gerekirse tek başına iptal edebilesin.",
+            "en": "Account Settings > API Keys > Create API Key. The key cannot be narrowed; create one just for Ollin so you can revoke it on its own."
+          },
+          "link": "https://dashboard.render.com/u/settings#api-keys"
+        },
+        {
+          "id": "paste-token",
+          "title": {
+            "tr": "Ollin'e yapıştır",
+            "en": "Paste it into Ollin"
+          },
+          "body": {
+            "tr": "Değerleri Ollin'deki kimlik bilgisi ekranına yapıştır ve Test'e dokun. Anahtar yalnızca bu cihazda şifreli saklanır.",
+            "en": "Paste the values on Ollin's credentials screen and tap Test. The key is stored encrypted on this device only."
+          }
+        }
+      ],
+      "limits": [
+        {
+          "key": "instance-hours",
+          "label": {
+            "tr": "Aylık ücretsiz örnek saati",
+            "en": "Free instance hours per month"
+          },
+          "limit": 750,
+          "unit": "hour",
+          "scope": "workspace",
+          "reset": {
+            "type": "MonthlyCalendar",
+            "zone": "UTC"
+          },
+          "source": "UNKNOWN"
+        }
+      ],
+      "verifiedOn": "2026-12-15",
+      "sourceUrls": [
+        "https://render.com/docs/free",
+        "https://api-docs.render.com/reference/list-services"
+      ]
+    },
+    {
+      "id": "postgres.render",
+      "category": "POSTGRES",
+      "displayName": "Render Postgres",
+      "requiresCard": false,
+      "urls": {
+        "signUp": "https://dashboard.render.com/register",
+        "dashboard": "https://dashboard.render.com/",
+        "docs": "https://render.com/docs/free"
+      },
+      "credential": {
+        "fields": [
+          {
+            "key": "apiKey",
+            "label": {
+              "tr": "API anahtarı",
+              "en": "API key"
+            },
+            "secret": true
+          }
+        ],
+        "scopes": [
+          "API key (workspace-wide; the service offers no narrower scope)"
+        ],
+        "createTokenUrl": "https://dashboard.render.com/u/settings#api-keys"
+      },
+      "setup": [
+        {
+          "id": "sign-up",
+          "title": {
+            "tr": "Hesap aç",
+            "en": "Create an account"
+          },
+          "body": {
+            "tr": "Hizmetin kendi sitesinde ücretsiz bir hesap aç. Ollin kayıt işlemini yapmaz; yalnızca sayfayı açar.",
+            "en": "Sign up for a free account on the service's own website. Ollin never signs you up; it only opens the page."
+          },
+          "link": "https://dashboard.render.com/register"
+        },
+        {
+          "id": "create-key",
+          "title": {
+            "tr": "API anahtarı oluştur",
+            "en": "Create an API key"
+          },
+          "body": {
+            "tr": "Account Settings > API Keys > Create API Key. Web hizmetleri için oluşturduğun anahtarı da kullanabilirsin.",
+            "en": "Account Settings > API Keys > Create API Key. You can reuse the key you created for web services."
+          },
+          "link": "https://dashboard.render.com/u/settings#api-keys"
+        },
+        {
+          "id": "paste-token",
+          "title": {
+            "tr": "Ollin'e yapıştır",
+            "en": "Paste it into Ollin"
+          },
+          "body": {
+            "tr": "Değerleri Ollin'deki kimlik bilgisi ekranına yapıştır ve Test'e dokun. Anahtar yalnızca bu cihazda şifreli saklanır.",
+            "en": "Paste the values on Ollin's credentials screen and tap Test. The key is stored encrypted on this device only."
+          }
+        }
+      ],
+      "limits": [
+        {
+          "key": "expiry",
+          "label": {
+            "tr": "Ücretsiz veritabanı süresi",
+            "en": "Free database lifetime"
+          },
+          "limit": 30,
+          "unit": "day",
+          "scope": "resource",
+          "reset": {
+            "type": "ExpiresAt",
+            "afterCreation": "P30D"
+          },
+          "source": "API"
+        }
+      ],
+      "verifiedOn": "2026-12-15",
+      "sourceUrls": [
+        "https://render.com/docs/free",
+        "https://api-docs.render.com/reference/retrieve-postgres"
+      ]
+    },
+    {
+      "id": "postgres.neon",
+      "category": "POSTGRES",
+      "displayName": "Neon",
+      "requiresCard": false,
+      "urls": {
+        "signUp": "https://console.neon.tech/signup",
+        "dashboard": "https://console.neon.tech/",
+        "docs": "https://neon.com/docs/introduction/plans"
+      },
+      "credential": {
+        "fields": [
+          {
+            "key": "apiKey",
+            "label": {
+              "tr": "API anahtarı",
+              "en": "API key"
+            },
+            "secret": true
+          }
+        ],
+        "scopes": [
+          "Personal API key (account-wide)"
+        ],
+        "createTokenUrl": "https://console.neon.tech/app/settings/api-keys"
+      },
+      "setup": [
+        {
+          "id": "sign-up",
+          "title": {
+            "tr": "Hesap aç",
+            "en": "Create an account"
+          },
+          "body": {
+            "tr": "Hizmetin kendi sitesinde ücretsiz bir hesap aç. Ollin kayıt işlemini yapmaz; yalnızca sayfayı açar.",
+            "en": "Sign up for a free account on the service's own website. Ollin never signs you up; it only opens the page."
+          },
+          "link": "https://console.neon.tech/signup"
+        },
+        {
+          "id": "create-key",
+          "title": {
+            "tr": "API anahtarı oluştur",
+            "en": "Create an API key"
+          },
+          "body": {
+            "tr": "Account settings > API keys > Create new API key. Anahtar yalnızca bir kez gösterilir; doğrudan Ollin'e yapıştır.",
+            "en": "Account settings > API keys > Create new API key. The key is shown once; paste it straight into Ollin."
+          },
+          "link": "https://neon.com/docs/manage/api-keys"
+        },
+        {
+          "id": "paste-token",
+          "title": {
+            "tr": "Ollin'e yapıştır",
+            "en": "Paste it into Ollin"
+          },
+          "body": {
+            "tr": "Değerleri Ollin'deki kimlik bilgisi ekranına yapıştır ve Test'e dokun. Anahtar yalnızca bu cihazda şifreli saklanır.",
+            "en": "Paste the values on Ollin's credentials screen and tap Test. The key is stored encrypted on this device only."
+          }
+        }
+      ],
+      "limits": [
+        {
+          "key": "compute",
+          "label": {
+            "tr": "Aylık işlem süresi",
+            "en": "Compute per month"
+          },
+          "limit": 100,
+          "unit": "cu-hour",
+          "scope": "project",
+          "reset": {
+            "type": "MonthlyCalendar",
+            "zone": "UTC"
+          },
+          "source": "LOCAL_ESTIMATE"
+        },
+        {
+          "key": "storage",
+          "label": {
+            "tr": "Depolama",
+            "en": "Storage"
+          },
+          "limit": 1,
+          "unit": "gigabyte",
+          "scope": "project",
+          "reset": {
+            "type": "None"
+          },
+          "source": "UNKNOWN"
+        },
+        {
+          "key": "projects",
+          "label": {
+            "tr": "Proje",
+            "en": "Projects"
+          },
+          "limit": 100,
+          "unit": "project",
+          "scope": "account",
+          "reset": {
+            "type": "None"
+          },
+          "source": "API"
+        }
+      ],
+      "verifiedOn": "2026-12-15",
+      "sourceUrls": [
+        "https://neon.com/docs/introduction/plans",
+        "https://neon.com/docs/guides/consumption-metrics"
+      ]
+    },
+    {
+      "id": "postgres.supabase",
+      "category": "POSTGRES",
+      "displayName": "Supabase",
+      "requiresCard": false,
+      "urls": {
+        "signUp": "https://supabase.com/dashboard/sign-up",
+        "dashboard": "https://supabase.com/dashboard",
+        "docs": "https://supabase.com/docs/guides/platform/free-project-pausing"
+      },
+      "credential": {
+        "fields": [
+          {
+            "key": "accessToken",
+            "label": {
+              "tr": "Kişisel erişim anahtarı",
+              "en": "Personal access token"
+            },
+            "secret": true
+          }
+        ],
+        "scopes": [
+          "projects:read"
+        ],
+        "createTokenUrl": "https://supabase.com/dashboard/account/tokens"
+      },
+      "setup": [
+        {
+          "id": "sign-up",
+          "title": {
+            "tr": "Hesap aç",
+            "en": "Create an account"
+          },
+          "body": {
+            "tr": "Hizmetin kendi sitesinde ücretsiz bir hesap aç. Ollin kayıt işlemini yapmaz; yalnızca sayfayı açar.",
+            "en": "Sign up for a free account on the service's own website. Ollin never signs you up; it only opens the page."
+          },
+          "link": "https://supabase.com/dashboard/sign-up"
+        },
+        {
+          "id": "create-token",
+          "title": {
+            "tr": "Erişim anahtarı oluştur",
+            "en": "Create an access token"
+          },
+          "body": {
+            "tr": "Account > Access Tokens > Generate new token. Seçenek varsa yalnızca projects:read iznini ver.",
+            "en": "Account > Access Tokens > Generate new token. If scopes are offered, grant only projects:read."
+          },
+          "link": "https://supabase.com/dashboard/account/tokens"
+        },
+        {
+          "id": "paste-token",
+          "title": {
+            "tr": "Ollin'e yapıştır",
+            "en": "Paste it into Ollin"
+          },
+          "body": {
+            "tr": "Değerleri Ollin'deki kimlik bilgisi ekranına yapıştır ve Test'e dokun. Anahtar yalnızca bu cihazda şifreli saklanır.",
+            "en": "Paste the values on Ollin's credentials screen and tap Test. The key is stored encrypted on this device only."
+          }
+        }
+      ],
+      "limits": [
+        {
+          "key": "active-projects",
+          "label": {
+            "tr": "Etkin proje",
+            "en": "Active projects"
+          },
+          "limit": 2,
+          "unit": "project",
+          "scope": "account",
+          "reset": {
+            "type": "None"
+          },
+          "source": "API"
+        },
+        {
+          "key": "database-size",
+          "label": {
+            "tr": "Veritabanı boyutu",
+            "en": "Database size"
+          },
+          "limit": 500,
+          "unit": "megabyte",
+          "scope": "project",
+          "reset": {
+            "type": "None"
+          },
+          "source": "UNKNOWN"
+        },
+        {
+          "key": "inactivity",
+          "label": {
+            "tr": "Etkinliksizlikte duraklatma",
+            "en": "Pause after inactivity"
+          },
+          "limit": 7,
+          "unit": "day",
+          "scope": "project",
+          "reset": {
+            "type": "Rolling",
+            "duration": "P7D"
+          },
+          "source": "LOCAL_ESTIMATE"
+        }
+      ],
+      "verifiedOn": "2026-12-15",
+      "sourceUrls": [
+        "https://supabase.com/pricing",
+        "https://supabase.com/docs/guides/platform/free-project-pausing",
+        "https://supabase.com/docs/reference/api/v1-list-all-projects"
+      ]
+    },
+    {
+      "id": "ai-api.gemini",
+      "category": "AI_API",
+      "displayName": "Gemini API",
+      "requiresCard": false,
+      "urls": {
+        "signUp": "https://aistudio.google.com/",
+        "dashboard": "https://aistudio.google.com/",
+        "docs": "https://ai.google.dev/gemini-api/docs/rate-limits"
+      },
+      "credential": {
+        "fields": [
+          {
+            "key": "apiKey",
+            "label": {
+              "tr": "API anahtarı",
+              "en": "API key"
+            },
+            "secret": true
+          }
+        ],
+        "scopes": [
+          "API key restricted to the Generative Language API"
+        ],
+        "createTokenUrl": "https://aistudio.google.com/apikey"
+      },
+      "setup": [
+        {
+          "id": "sign-up",
+          "title": {
+            "tr": "Hesap aç",
+            "en": "Create an account"
+          },
+          "body": {
+            "tr": "Hizmetin kendi sitesinde ücretsiz bir hesap aç. Ollin kayıt işlemini yapmaz; yalnızca sayfayı açar.",
+            "en": "Sign up for a free account on the service's own website. Ollin never signs you up; it only opens the page."
+          },
+          "link": "https://aistudio.google.com/"
+        },
+        {
+          "id": "create-key",
+          "title": {
+            "tr": "API anahtarı oluştur",
+            "en": "Create an API key"
+          },
+          "body": {
+            "tr": "Get API key > Create API key. Limitler anahtara değil projeye uygulanır. Ollin anahtarı yalnızca sen Test'e dokunduğunda model listesini okuyarak dener; hiçbir zaman istem göndermez.",
+            "en": "Get API key > Create API key. Limits apply per project, not per key. Ollin only checks the key by listing models when you tap Test; it never sends prompts."
+          },
+          "link": "https://aistudio.google.com/apikey"
+        },
+        {
+          "id": "paste-token",
+          "title": {
+            "tr": "Ollin'e yapıştır",
+            "en": "Paste it into Ollin"
+          },
+          "body": {
+            "tr": "Değerleri Ollin'deki kimlik bilgisi ekranına yapıştır ve Test'e dokun. Anahtar yalnızca bu cihazda şifreli saklanır.",
+            "en": "Paste the values on Ollin's credentials screen and tap Test. The key is stored encrypted on this device only."
+          }
+        }
+      ],
+      "limits": [
+        {
+          "key": "requests-per-day",
+          "label": {
+            "tr": "Günlük istek (modele göre değişir)",
+            "en": "Requests per day (varies by model)"
+          },
+          "limit": null,
+          "unit": "request",
+          "scope": "project",
+          "reset": {
+            "type": "Daily",
+            "zone": "America/Los_Angeles",
+            "time": "00:00"
+          },
+          "source": "UNKNOWN"
+        }
+      ],
+      "verifiedOn": "2026-12-15",
+      "sourceUrls": [
+        "https://ai.google.dev/gemini-api/docs/rate-limits",
+        "https://ai.google.dev/api/models"
+      ]
+    },
+    {
+      "id": "dynamic-dns.duckdns",
+      "category": "DYNAMIC_DNS",
+      "displayName": "DuckDNS",
+      "requiresCard": false,
+      "urls": {
+        "signUp": "https://www.duckdns.org/",
+        "dashboard": "https://www.duckdns.org/",
+        "docs": "https://www.duckdns.org/spec.jsp"
+      },
+      "credential": {
+        "fields": [
+          {
+            "key": "domain",
+            "label": {
+              "tr": "Alt alan adı",
+              "en": "Subdomain"
+            },
+            "secret": false,
+            "hint": {
+              "tr": "Yalnızca ad kısmı, ör. evim",
+              "en": "Just the name part, e.g. myhome"
+            }
+          },
+          {
+            "key": "token",
+            "label": {
+              "tr": "Anahtar",
+              "en": "Token"
+            },
+            "secret": true
+          }
+        ],
+        "scopes": [
+          "Account token (the service has no scopes)"
+        ],
+        "createTokenUrl": "https://www.duckdns.org/"
+      },
+      "setup": [
+        {
+          "id": "sign-up",
+          "title": {
+            "tr": "Hesap aç",
+            "en": "Create an account"
+          },
+          "body": {
+            "tr": "Hizmetin kendi sitesinde ücretsiz bir hesap aç. Ollin kayıt işlemini yapmaz; yalnızca sayfayı açar.",
+            "en": "Sign up for a free account on the service's own website. Ollin never signs you up; it only opens the page."
+          },
+          "link": "https://www.duckdns.org/"
+        },
+        {
+          "id": "add-domain",
+          "title": {
+            "tr": "Alt alan adı ekle",
+            "en": "Add a subdomain"
+          },
+          "body": {
+            "tr": "Sitede bir alt alan adı oluştur. Hesap anahtarın aynı sayfada görünür.",
+            "en": "Create a subdomain on the site. Your account token is shown on the same page."
+          },
+          "link": "https://www.duckdns.org/"
+        },
+        {
+          "id": "paste-token",
+          "title": {
+            "tr": "Ollin'e yapıştır",
+            "en": "Paste it into Ollin"
+          },
+          "body": {
+            "tr": "Değerleri Ollin'deki kimlik bilgisi ekranına yapıştır ve Test'e dokun. Anahtar yalnızca bu cihazda şifreli saklanır.",
+            "en": "Paste the values on Ollin's credentials screen and tap Test. The key is stored encrypted on this device only."
+          }
+        }
+      ],
+      "limits": [],
+      "verifiedOn": "2026-12-15",
+      "sourceUrls": [
+        "https://www.duckdns.org/spec.jsp"
+      ]
+    }
+  ]
+}

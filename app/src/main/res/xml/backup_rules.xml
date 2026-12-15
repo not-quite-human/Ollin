@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and lower. Secret stores are excluded (see .claude/rules/security.md). -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="ollin_keyset.xml" />
+    <exclude domain="file" path="datastore/credentials.preferences_pb" />
+</full-backup-content>

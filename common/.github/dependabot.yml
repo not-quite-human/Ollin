@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # Workflow'lardaki action sürümleri (her projede)
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Android / Gradle projeleri için aşağıdaki bloğun yorumunu kaldır
+  # - package-ecosystem: gradle          # libs.versions.toml dahil
+  #   directory: "/"
+  #   schedule:
+  #     interval: weekly
+  #     day: monday
+  #   cooldown:
+  #     default-days: 3
+  #     semver-major-days: 14
+  #   groups:
+  #     kotlin-agp:                      # Kotlin, AGP ve KSP birlikte güncellenmeli
+  #       patterns: ["org.jetbrains.kotlin*", "com.android.*", "com.google.devtools.ksp*"]
+  #     androidx:
+  #       patterns: ["androidx.*"]
+  #     minor-patch:
+  #       update-types: [minor, patch]

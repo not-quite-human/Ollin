@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-15",
+  "items": [
+    {
+      "id": "example.item",
+      "name": "Örnek kayıt",
+      "verifiedOn": "2026-12-15",
+      "sourceUrls": ["https://docs.github.com/en/actions"]
+    }
+  ]
+}

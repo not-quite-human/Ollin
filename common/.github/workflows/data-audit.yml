@@ -1,0 +1,66 @@
+# Haftalık veri denetimi: şema + eski tarihler + kırık kaynak linkleri → tek bir açık Issue
+# data-publish.yml ile aynı env değerlerini kullan.
+
+name: Data audit
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'             # Pazartesi 06:17 UTC (TR 09:17). Saat başından kaçın.
+  workflow_dispatch:
+
+env:
+  DATA_FILE: data/data.json          # ← ana veri dosyası
+  DATA_SCHEMA: data/schema.json      # ← JSON Schema
+  VERSION_FIELD: version
+  MAX_AGE_DAYS: '90'
+  LINK_FIELD: sourceUrls             # ← kaynak linklerinin tutulduğu alan adı
+  REPORT: audit-report.md
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-data-tools
+
+      - name: Şema ve tarih
+        id: validate
+        continue-on-error: true
+        run: |
+          python .github/scripts/data_check.py validate \
+            --file "$DATA_FILE" --schema "$DATA_SCHEMA" --version-field "$VERSION_FIELD" \
+            --max-age-days "$MAX_AGE_DAYS" --report "reports/validate.md"
+
+      - name: Kaynak linkleri
+        id: links
+        continue-on-error: true
+        run: |
+          python .github/scripts/data_check.py links \
+            --file "$DATA_FILE" --field "$LINK_FIELD" --report "reports/links.md"
+
+      - name: Raporu birleştir
+        run: |
+          if ls reports/*.md >/dev/null 2>&1; then
+            { echo "# Veri denetimi $(date -u +%F)"; echo; cat reports/*.md; \
+              echo; echo "Çalışma: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > "$REPORT"
+          fi
+
+      - name: Issue aç veya güncelle
+        if: hashFiles('audit-report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create data-audit --color D93F0B --force >/dev/null 2>&1 || true
+          n=$(gh issue list --label data-audit --state open --json number -q '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" -F "$REPORT"
+          else
+            gh issue create --title "Veri denetimi $(date -u +%F)" --label data-audit -F "$REPORT"
+          fi

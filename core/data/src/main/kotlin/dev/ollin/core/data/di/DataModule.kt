@@ -14,12 +14,13 @@ import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.Multibinds
 import dev.ollin.core.data.connections.ConnectionRepository
 import dev.ollin.core.data.connections.RoomConnectionRepository
-import dev.ollin.core.data.connector.Connector
 import dev.ollin.core.data.connector.ConnectorRegistry
 import dev.ollin.core.data.limits.AssetLimitsRepository
 import dev.ollin.core.data.limits.LimitsRepository
+import dev.ollin.core.data.limits.LimitsStore
 import dev.ollin.core.data.settings.DataStoreSettingsRepository
 import dev.ollin.core.data.settings.SettingsRepository
+import dev.ollin.core.network.Connector
 import java.time.Clock
 import javax.inject.Singleton
 
@@ -31,6 +32,9 @@ abstract class DataModule {
 
     @Binds
     abstract fun limitsRepository(impl: AssetLimitsRepository): LimitsRepository
+
+    @Binds
+    abstract fun limitsStore(impl: AssetLimitsRepository): LimitsStore
 
     @Binds
     abstract fun connectionRepository(impl: RoomConnectionRepository): ConnectionRepository

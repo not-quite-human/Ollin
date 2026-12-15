@@ -42,6 +42,21 @@ class UsageItemsTest {
         assertNull(buildUsageItems(listOf(conn(1, "postgres.render")), config, now).single().nextReset)
     }
 
+    @Test fun `a reset reported by the service wins while it is in the future`() {
+        val reported =
+            MetricValue(5.0, MetricSource.LOCAL_ESTIMATE, resourceLabel = "blog", resetAt = Instant.parse("2026-12-20T00:00:00Z"))
+        val item =
+            buildUsageItems(listOf(conn(1, "postgres.neon")), config, now, mapOf((1L to "compute") to reported))
+                .first { it.limit.key == "compute" }
+        assertEquals(Instant.parse("2026-12-20T00:00:00Z"), item.nextReset)
+        assertEquals("blog", item.resourceLabel)
+        val stale = reported.copy(resetAt = Instant.parse("2026-12-01T00:00:00Z"))
+        val fallback =
+            buildUsageItems(listOf(conn(1, "postgres.neon")), config, now, mapOf((1L to "compute") to stale))
+                .first { it.limit.key == "compute" }
+        assertEquals(Instant.parse("2027-01-01T00:00:00Z"), fallback.nextReset)
+    }
+
     @Test fun `closest to limit comes first`() {
         val items =
             buildUsageItems(

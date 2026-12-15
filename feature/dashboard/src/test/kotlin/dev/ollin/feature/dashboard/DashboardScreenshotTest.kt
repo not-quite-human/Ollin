@@ -25,23 +25,33 @@ class DashboardScreenshotTest {
     private val config = LimitsParser.parse(File(System.getProperty("ollin.repoRoot"), "limits/limits.json").readText()).getOrThrow()
     private val now = Instant.parse("2026-12-15T05:00:00Z")
     private val created = Instant.parse("2026-12-01T09:00:00Z")
+    private val refreshed = Instant.parse("2026-12-15T04:10:00Z")
     private val content =
         DashboardUiState.Content(
             buildUsageItems(
                 listOf(
-                    Connection(1, ConnectorId("serverless.cf-workers"), "API'm", created),
-                    Connection(2, ConnectorId("static-hosting.cf-pages"), "Portfolyo sitem", created),
-                    Connection(3, ConnectorId("postgres.render"), "Deneme DB", created),
+                    Connection(1, ConnectorId("serverless.cf-workers"), "API'm", created, lastRefreshAt = refreshed),
+                    Connection(2, ConnectorId("static-hosting.cf-pages"), "Portfolyo sitem", created, refreshed, lastError = "auth"),
+                    Connection(3, ConnectorId("postgres.render"), "Deneme DB", created, lastRefreshAt = refreshed),
                 ),
                 config,
                 now,
                 mapOf(
                     (1L to "requests") to MetricValue(83_500.0, MetricSource.API),
                     (2L to "builds") to MetricValue(320.0, MetricSource.LOCAL_ESTIMATE),
+                    (3L to "expiry") to
+                        MetricValue(
+                            14.0,
+                            MetricSource.API,
+                            createdAt = created,
+                            expiresAt = Instant.parse("2026-12-31T09:00:00Z"),
+                            resourceLabel = "notes-db",
+                        ),
                 ),
             ),
             ZoneId.of("Europe/Istanbul"),
             now,
+            lastRefresh = refreshed,
         )
 
     private fun shot(name: String, dark: Boolean, state: DashboardUiState) =

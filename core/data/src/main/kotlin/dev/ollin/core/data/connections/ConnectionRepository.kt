@@ -2,10 +2,12 @@ package dev.ollin.core.data.connections
 
 import dev.ollin.core.database.ConnectionDao
 import dev.ollin.core.database.ConnectionEntity
+import dev.ollin.core.database.MetricDao
 import dev.ollin.core.database.SetupProgressDao
 import dev.ollin.core.database.SetupProgressEntity
 import dev.ollin.core.model.Connection
 import dev.ollin.core.model.ConnectorId
+import dev.ollin.core.security.CredentialStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.Clock
@@ -36,6 +38,8 @@ class RoomConnectionRepository
         private val connectionDao: ConnectionDao,
         private val setupDao: SetupProgressDao,
         private val clock: Clock,
+        private val metricDao: MetricDao,
+        private val credentials: CredentialStore,
     ) : ConnectionRepository {
         override val connections: Flow<List<Connection>> = connectionDao.observeAll().map { list -> list.map { it.toModel() } }
 
@@ -53,7 +57,12 @@ class RoomConnectionRepository
             connectionDao.rename(id, name)
         }
 
-        override suspend fun delete(id: Long) = connectionDao.delete(id)
+        /** Removes the connection with its cached readings and its encrypted credentials. */
+        override suspend fun delete(id: Long) {
+            credentials.delete(id)
+            metricDao.deleteFor(id)
+            connectionDao.delete(id)
+        }
 
         override fun setupProgress(connectorId: ConnectorId): Flow<Map<String, Boolean>> =
             setupDao.observe(connectorId.value).map { rows -> rows.associate { it.stepId to it.done } }
@@ -68,5 +77,6 @@ class RoomConnectionRepository
                 nickname = nickname,
                 createdAt = Instant.ofEpochMilli(createdAt),
                 lastRefreshAt = lastRefreshAt?.let(Instant::ofEpochMilli),
+                lastError = lastError,
             )
     }

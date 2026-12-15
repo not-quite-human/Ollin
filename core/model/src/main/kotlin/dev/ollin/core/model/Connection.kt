@@ -9,4 +9,6 @@ data class Connection(
     val nickname: String,
     val createdAt: Instant,
     val lastRefreshAt: Instant? = null,
+    /** Code of the last refresh failure ([ConnectorError] message), null after a success. */
+    val lastError: String? = null,
 )

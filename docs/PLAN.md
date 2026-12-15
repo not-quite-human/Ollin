@@ -225,9 +225,9 @@ Each phase: one PR, CHANGELOG updated, `/phase-report`.
 4. **Workers AI neurons.** No documented usage query found; ship as limit + countdown + link unless one appears.
 5. ~~Render instance hours~~ → decided, D3.
 6. **Neon CU-hours.** `compute_time_seconds` is CPU-seconds, not CU-hours; treat as estimate. Storage has no non-deprecated Free source.
-7. **Supabase base URL** not printed on the reference pages read; confirm in the API intro before Phase 3.
+7. ~~Supabase base URL~~ → `https://api.supabase.com`, `Authorization: Bearer <token>`, HTTPS only ([API intro](https://supabase.com/docs/reference/api/introduction), checked 2026-12-15).
 8. **Supabase last activity.** No documented "last activity" field found; inactivity alert may need to start from the last time Ollin saw the project active.
-9. **Gemini key transport.** Docs examples pass `?key=`; confirm the header form (`x-goog-api-key`) in official docs before Phase 3 so the key never sits in a URL.
+9. ~~Gemini key transport~~ → the official REST examples send the key in the `x-goog-api-key` header ([Using Gemini API keys](https://ai.google.dev/gemini-api/docs/api-key), checked 2026-12-15); Ollin never puts it in a URL.
 10. **Kaggle limits.** GPU/TPU hours, session caps and reset day/time need an official source; until then the config entry stays out (or marked unverified) so `verifiedOn` stays honest.
 11. **DuckDNS subdomain cap.** Not on the spec page; omit the limit unless an official page states it.
 12. ~~Leftover template folders~~ → decided, D4.

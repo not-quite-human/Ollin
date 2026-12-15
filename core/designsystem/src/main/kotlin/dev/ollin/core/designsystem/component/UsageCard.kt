@@ -41,6 +41,8 @@ data class UsageCardState(
     val levelText: String?,
     /** One spoken unit, e.g. "Portfolyo sitem, statik barındırma, yüzde 64, sıfırlanmaya 16 gün". */
     val spokenSummary: String,
+    /** Last refresh failed: an actionable message, shown with the error icon and color. */
+    val errorText: String? = null,
 )
 
 /** Usage card anatomy from the design rules: nickname, category, bar, value, reset, source badge. */
@@ -88,6 +90,7 @@ fun UsageCard(
                     Text(it, style = MaterialTheme.typography.bodySmall.tabular(), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (state.levelText != null) LevelLabel(state.level, state.levelText)
+                state.errorText?.let { LevelLabel(UsageLevel.CRITICAL, it) }
             }
             trailing?.invoke()
         }

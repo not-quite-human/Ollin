@@ -4,6 +4,16 @@ All notable changes to Ollin. Releases are created by `.github/workflows/android
 
 ## [Unreleased]
 
+### Phase 3 – Read-only connectors and background refresh (2026-12-15)
+
+- `:core:network`: Ktor client (OkHttp engine) that refuses non-HTTPS requests, timeouts, and a debug-only logger that prints method, host, path and status only (no headers, bodies or query strings). HTTP status → typed `ConnectorError` mapping.
+- Connectors (`:connector:*`, read-only, MockEngine fixture tests): static hosting projects and this month's builds (estimate), serverless requests today (GraphQL analytics), free Postgres expiry from the API's `expiresAt`, Postgres project count and busiest-project compute (estimate), active project count, and an AI API key check that never sends a prompt. Instance hours, AI neurons, storage and inactivity stay "not available" (PLAN D3, Q4, Q6, Q8).
+- Room v2 (auto-migration): `metrics` cache; the dashboard reads only from it. Last refresh time and per-connection error with an actionable message; pull to refresh plus a refresh button.
+- WorkManager periodic refresh at the interval from Settings, network constraint, exponential backoff on rate limits.
+- Remote limits file: conditional GET (ETag), taken only when it parses and its `version` is higher; the bundled copy stays the fallback.
+- Removing a connection now also deletes its encrypted credentials and cached readings.
+- PLAN Q7 (Supabase base URL) and Q9 (Gemini key header) answered from the official docs.
+
 ### Phase 2 – Secure credentials (2026-12-15)
 
 - `:core:security`: credentials encrypted with Tink AES256-GCM; the keyset is wrapped by a non-exportable Android Keystore key. Blobs live in their own DataStore file, bound to the connection id as associated data. Both files are excluded from cloud backup and device transfer.

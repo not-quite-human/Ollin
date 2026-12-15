@@ -50,6 +50,8 @@ dependencies {
     implementation(project(":feature:dashboard"))
     implementation(project(":feature:settings"))
     implementation(project(":feature:setup"))
+    implementation(project(":feature:credentials"))
+    implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.navigation.compose)

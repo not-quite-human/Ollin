@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.biometric.BiometricManager
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,11 +40,15 @@ import dev.ollin.core.designsystem.theme.Spacing
 import dev.ollin.core.model.Contrast
 import dev.ollin.core.model.UserSettings
 
+private const val LOCK_AUTHENTICATORS =
+    BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+
 @Composable
 fun SettingsRoute(
     onOpenZonePicker: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenLicenses: () -> Unit,
+    onWiped: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -51,6 +56,8 @@ fun SettingsRoute(
         settings = settings,
         onDynamicColor = viewModel::setDynamicColor,
         onContrast = viewModel::setContrast,
+        onBiometricLock = viewModel::setBiometricLock,
+        onWipe = { viewModel.wipeAll(onWiped) },
         onRefreshHours = viewModel::setRefreshHours,
         onLimitsUrl = viewModel::setLimitsUrl,
         onOpenZonePicker = onOpenZonePicker,
@@ -64,6 +71,8 @@ fun SettingsScreen(
     settings: UserSettings,
     onDynamicColor: (Boolean) -> Unit,
     onContrast: (Contrast) -> Unit,
+    onBiometricLock: (Boolean) -> Unit,
+    onWipe: () -> Unit,
     onRefreshHours: (Int) -> Unit,
     onLimitsUrl: (String) -> Boolean,
     onOpenZonePicker: () -> Unit,
@@ -72,6 +81,8 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     var editingUrl by rememberSaveable { mutableStateOf(false) }
+    var confirmWipe by rememberSaveable { mutableStateOf(false) }
+    val canLock = remember { BiometricManager.from(context).canAuthenticate(LOCK_AUTHENTICATORS) == BiometricManager.BIOMETRIC_SUCCESS }
     Scaffold(topBar = { OllinTopBar(stringResource(R.string.settings_title)) }) { padding ->
         Column(
             Modifier
@@ -147,6 +158,21 @@ fun SettingsScreen(
                 modifier = Modifier.clickable { editingUrl = true },
             )
 
+            SectionHeader(stringResource(R.string.settings_section_security))
+            if (canLock) {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.settings_biometric)) },
+                    supportingContent = { Text(stringResource(R.string.settings_biometric_summary)) },
+                    trailingContent = { Switch(checked = settings.biometricLock, onCheckedChange = null) },
+                    modifier = Modifier.toggleable(settings.biometricLock, role = Role.Switch, onValueChange = onBiometricLock),
+                )
+            }
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.settings_wipe), color = MaterialTheme.colorScheme.error) },
+                supportingContent = { Text(stringResource(R.string.settings_wipe_summary)) },
+                modifier = Modifier.clickable { confirmWipe = true },
+            )
+
             SectionHeader(stringResource(R.string.settings_section_about))
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_about)) },
@@ -157,6 +183,20 @@ fun SettingsScreen(
                 modifier = Modifier.clickable(onClick = onOpenLicenses),
             )
         }
+    }
+    if (confirmWipe) {
+        AlertDialog(
+            onDismissRequest = { confirmWipe = false },
+            title = { Text(stringResource(R.string.settings_wipe_title)) },
+            text = { Text(stringResource(R.string.settings_wipe_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmWipe = false
+                    onWipe()
+                }) { Text(stringResource(R.string.settings_wipe_confirm), color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = { TextButton(onClick = { confirmWipe = false }) { Text(stringResource(R.string.settings_cancel)) } },
+        )
     }
     if (editingUrl) {
         LimitsUrlDialog(settings.limitsUrl.orEmpty(), onDismiss = { editingUrl = false }, onSave = { url ->

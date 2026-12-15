@@ -22,4 +22,5 @@
     <string name="dashboard_delete_body">Bağlantı ve kayıtlı ilerlemesi bu cihazdan silinir. Hizmetin kendisinde hiçbir şey değişmez.</string>
     <string name="dashboard_delete_confirm">Kaldır</string>
     <string name="dashboard_cancel">Vazgeç</string>
+    <string name="dashboard_credentials">Kimlik bilgileri</string>
 </resources>

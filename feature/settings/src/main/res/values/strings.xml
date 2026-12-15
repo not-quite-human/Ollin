@@ -37,4 +37,12 @@
     <string name="licenses_font">Inter typeface, SIL Open Font License 1.1</string>
     <string name="licenses_icons">Material Symbols, Apache License 2.0</string>
     <string name="licenses_libraries">Libraries</string>
+    <string name="settings_section_security">Security</string>
+    <string name="settings_biometric">Lock with biometrics</string>
+    <string name="settings_biometric_summary">Ask for fingerprint, face or screen lock before showing a key.</string>
+    <string name="settings_wipe">Delete all data</string>
+    <string name="settings_wipe_summary">Connections, settings, saved keys and the encryption key on this device.</string>
+    <string name="settings_wipe_title">Delete all data?</string>
+    <string name="settings_wipe_body">Every connection, setting and saved key on this device is deleted and the encryption key is destroyed. Your accounts on the services are not touched. This cannot be undone.</string>
+    <string name="settings_wipe_confirm">Delete everything</string>
 </resources>

@@ -69,8 +69,3 @@ dependencies {
     implementation(libs.androidx.compose.material3.navigationSuite)
     implementation(libs.kotlinx.serialization.json)
 }
-
-// TEMP(debug): show assertion messages in the CI log; removed before merge.
-tasks.withType<Test>().configureEach {
-    testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
-}

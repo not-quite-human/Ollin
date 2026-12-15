@@ -2,4 +2,6 @@
 <resources>
     <string name="app_name" translatable="false">Ollin</string>
     <string name="app_tagline">Your projects, in one flow.</string>
+    <string name="nav_dashboard">Overview</string>
+    <string name="nav_settings">Settings</string>
 </resources>

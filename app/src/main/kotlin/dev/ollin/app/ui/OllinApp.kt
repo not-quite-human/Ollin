@@ -1,0 +1,66 @@
+package dev.ollin.app.ui
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import dev.ollin.app.R
+import dev.ollin.core.designsystem.component.OllinIcons
+import dev.ollin.feature.dashboard.DashboardDestination
+import dev.ollin.feature.dashboard.dashboardGraph
+import dev.ollin.feature.settings.SettingsDestination
+import dev.ollin.feature.settings.settingsGraph
+import kotlin.reflect.KClass
+
+private enum class TopLevel(
+    val route: Any,
+    val routeClass: KClass<*>,
+    @StringRes val label: Int,
+    @DrawableRes val icon: Int,
+) {
+    DASHBOARD(DashboardDestination, DashboardDestination::class, R.string.nav_dashboard, OllinIcons.Dashboard),
+    SETTINGS(SettingsDestination, SettingsDestination::class, R.string.nav_settings, OllinIcons.Settings),
+}
+
+/** Single-activity shell: adaptive navigation (bar, rail or drawer by window size) around one NavHost. */
+@Composable
+fun OllinApp(versionName: String) {
+    val navController = rememberNavController()
+    val backStack by navController.currentBackStackEntryAsState()
+    val current = backStack?.destination
+    NavigationSuiteScaffold(
+        navigationSuiteItems = {
+            TopLevel.entries.forEach { item ->
+                val selected = current?.hierarchy?.any { it.hasRoute(item.routeClass) } == true
+                item(
+                    selected = selected,
+                    onClick = {
+                        navController.navigate(item.route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    icon = { Icon(painterResource(item.icon), contentDescription = null) },
+                    label = { Text(stringResource(item.label)) },
+                )
+            }
+        },
+    ) {
+        NavHost(navController, startDestination = DashboardDestination) {
+            dashboardGraph()
+            settingsGraph(navController, versionName)
+        }
+    }
+}

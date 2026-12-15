@@ -6,6 +6,9 @@ import androidx.compose.ui.graphics.Color
 
 // Neutral graphite palette: Material color utilities (2021 spec, the Material Theme Builder
 // algorithm), SchemeNeutral, seed #5B6670, contrast levels 0 / 0.5 / 1.0.
+// Dark schemes are tuned for AMOLED: background, surface, surfaceDim and surfaceContainerLowest
+// are pure black (lit pixels off), and the container ladder stays just above black so cards and
+// sheets keep a visible edge. Keep `amoled()` in Theme.kt in step with these values.
 
 internal val lightScheme =
     lightColorScheme(
@@ -142,9 +145,9 @@ internal val darkScheme =
         onError = Color(0xFF690005),
         errorContainer = Color(0xFF93000A),
         onErrorContainer = Color(0xFFFFDAD6),
-        background = Color(0xFF131314),
+        background = Color(0xFF000000),
         onBackground = Color(0xFFE4E2E3),
-        surface = Color(0xFF131314),
+        surface = Color(0xFF000000),
         onSurface = Color(0xFFE4E2E3),
         surfaceVariant = Color(0xFF464748),
         onSurfaceVariant = Color(0xFFC7C6C7),
@@ -154,13 +157,13 @@ internal val darkScheme =
         inverseSurface = Color(0xFFE4E2E3),
         inverseOnSurface = Color(0xFF303031),
         inversePrimary = Color(0xFF55606A),
-        surfaceDim = Color(0xFF131314),
-        surfaceBright = Color(0xFF39393A),
-        surfaceContainerLowest = Color(0xFF0D0E0F),
-        surfaceContainerLow = Color(0xFF1B1C1D),
-        surfaceContainer = Color(0xFF1F2021),
-        surfaceContainerHigh = Color(0xFF292A2B),
-        surfaceContainerHighest = Color(0xFF343536),
+        surfaceDim = Color(0xFF000000),
+        surfaceBright = Color(0xFF2F3031),
+        surfaceContainerLowest = Color(0xFF000000),
+        surfaceContainerLow = Color(0xFF0F1011),
+        surfaceContainer = Color(0xFF161718),
+        surfaceContainerHigh = Color(0xFF1F2021),
+        surfaceContainerHighest = Color(0xFF292A2B),
     )
 
 internal val darkMediumContrastScheme =
@@ -181,9 +184,9 @@ internal val darkMediumContrastScheme =
         onError = Color(0xFF540003),
         errorContainer = Color(0xFFFF5449),
         onErrorContainer = Color(0xFF000000),
-        background = Color(0xFF131314),
+        background = Color(0xFF000000),
         onBackground = Color(0xFFE4E2E3),
-        surface = Color(0xFF131314),
+        surface = Color(0xFF000000),
         onSurface = Color(0xFFFFFFFF),
         surfaceVariant = Color(0xFF464748),
         onSurfaceVariant = Color(0xFFDEDCDD),
@@ -193,13 +196,13 @@ internal val darkMediumContrastScheme =
         inverseSurface = Color(0xFFE4E2E3),
         inverseOnSurface = Color(0xFF292A2B),
         inversePrimary = Color(0xFF3E4953),
-        surfaceDim = Color(0xFF131314),
-        surfaceBright = Color(0xFF444445),
-        surfaceContainerLowest = Color(0xFF070708),
-        surfaceContainerLow = Color(0xFF1D1E1F),
-        surfaceContainer = Color(0xFF272829),
-        surfaceContainerHigh = Color(0xFF323233),
-        surfaceContainerHighest = Color(0xFF3D3E3F),
+        surfaceDim = Color(0xFF000000),
+        surfaceBright = Color(0xFF3B3C3D),
+        surfaceContainerLowest = Color(0xFF000000),
+        surfaceContainerLow = Color(0xFF121314),
+        surfaceContainer = Color(0xFF1B1C1D),
+        surfaceContainerHigh = Color(0xFF252627),
+        surfaceContainerHighest = Color(0xFF303132),
     )
 
 internal val darkHighContrastScheme =
@@ -220,9 +223,9 @@ internal val darkHighContrastScheme =
         onError = Color(0xFF000000),
         errorContainer = Color(0xFFFFAEA4),
         onErrorContainer = Color(0xFF220001),
-        background = Color(0xFF131314),
+        background = Color(0xFF000000),
         onBackground = Color(0xFFE4E2E3),
-        surface = Color(0xFF131314),
+        surface = Color(0xFF000000),
         onSurface = Color(0xFFFFFFFF),
         surfaceVariant = Color(0xFF464748),
         onSurfaceVariant = Color(0xFFFFFFFF),
@@ -232,13 +235,13 @@ internal val darkHighContrastScheme =
         inverseSurface = Color(0xFFE4E2E3),
         inverseOnSurface = Color(0xFF000000),
         inversePrimary = Color(0xFF3E4953),
-        surfaceDim = Color(0xFF131314),
-        surfaceBright = Color(0xFF505051),
+        surfaceDim = Color(0xFF000000),
+        surfaceBright = Color(0xFF474849),
         surfaceContainerLowest = Color(0xFF000000),
-        surfaceContainerLow = Color(0xFF1F2021),
-        surfaceContainer = Color(0xFF303031),
-        surfaceContainerHigh = Color(0xFF3B3B3C),
-        surfaceContainerHighest = Color(0xFF464748),
+        surfaceContainerLow = Color(0xFF18191A),
+        surfaceContainer = Color(0xFF262728),
+        surfaceContainerHigh = Color(0xFF313233),
+        surfaceContainerHighest = Color(0xFF3C3D3E),
     )
 
 /** Standard-contrast schemes for surfaces outside Compose UI (the home-screen widget below API 31). */

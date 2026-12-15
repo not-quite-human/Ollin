@@ -13,6 +13,7 @@ Goal: calm, content-first. Numbers and states are the focus; chrome is nearly in
 
 ## Color
 - Fixed neutral graphite seed palette from Material Theme Builder (light + dark × standard/medium/high contrast), kept in `:core:designsystem`.
+- Dark mode is AMOLED: background/surface are pure black (#000000), containers sit just above black (`ColorScheme.amoled()`, also applied over dynamic color). Same for the widget background, the window/launch screen and the launcher icon's night layers.
 - Dynamic color is opt-in (Settings, API 31+), off by default.
 - Saturated color only for meaning: warning (≥ 80% usage), error (≥ 95%, expired, failed). Always with an icon and text.
 - No service-specific colors.
@@ -42,4 +43,4 @@ Goal: calm, content-first. Numbers and states are the focus; chrome is nearly in
 - Progress exposes `progressBarRangeInfo`; section titles `heading()`; each card merges into one spoken unit. No live regions on countdowns.
 
 ## App icon
-- Adaptive icon (108dp layers, art inside 66dp safe zone) + monochrome layer. Simple geometric "O" suggesting movement; must not resemble any existing brand mark.
+- Adaptive icon (108dp layers, art inside 66dp safe zone) + monochrome layer. Night variant: light graphite mark on a pure black background (`drawable-night`, `values-night`), checked by `LauncherIconTest`. Simple geometric "O" suggesting movement; must not resemble any existing brand mark.

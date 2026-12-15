@@ -4,6 +4,12 @@ All notable changes to Ollin. Releases are created by `.github/workflows/android
 
 ## [Unreleased]
 
+### AMOLED dark theme (2026-12-15)
+
+- Dark mode uses pure black (#000000) backgrounds and surfaces in every contrast level, with a container ladder just above black so cards and sheets keep an edge; the same applies over dynamic color.
+- Launcher icon: night variant with a light graphite mark on a black background; the dark window and launch screen are black too. `LauncherIconTest` checks ≥ 3:1 contrast by day and night.
+- Widget background is pure black at night.
+
 ### Phase 6 – Polish (2026-12-15)
 
 - Accessibility pass: `AccessibilityScanTest` scans every screen for labelled controls, 48 dp touch targets, headings, toggle/radio roles, merged usage-card semantics, progress ranges and absence of live regions; `ContrastTest` verifies ≥ 4.5:1 text contrast across all light/dark × standard/medium/high fixed palettes.

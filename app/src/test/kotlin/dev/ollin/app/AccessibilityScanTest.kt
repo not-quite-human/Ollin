@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -97,14 +98,27 @@ class AccessibilityScanTest {
         for (node in root.selfAndDescendants()) {
             val clickable = node.config.getOrNull(SemanticsActions.OnClick) != null
             if (clickable) {
-                val text = node.config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }.orEmpty()
-                val description = node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ").orEmpty()
+                val text =
+                    node.config
+                        .getOrNull(SemanticsProperties.Text)
+                        ?.joinToString(" ") { it.text }
+                        .orEmpty()
+                val description =
+                    node.config
+                        .getOrNull(SemanticsProperties.ContentDescription)
+                        ?.joinToString(" ")
+                        .orEmpty()
                 val textInput = node.config.getOrNull(SemanticsActions.SetText) != null
                 if (!textInput && text.isBlank() && description.isBlank()) {
                     problems += "Clickable node has no label: ${describe(node)}"
                 }
-                if (node.size.width < minTarget || node.size.height < minTarget) {
-                    problems += "Touch target ${node.size.width}x${node.size.height}px < 48dp: ${describe(node)}"
+                // Material 3 controls draw at 40 dp but reserve a 48 dp slot on the same layout node
+                // (minimumInteractiveComponentSize), and touches anywhere in that slot reach them.
+                // Measure the reserved slot, not just the drawn bounds.
+                val width = maxOf(node.size.width, node.layoutInfo.width)
+                val height = maxOf(node.size.height, node.layoutInfo.height)
+                if (width < minTarget || height < minTarget) {
+                    problems += "Touch target ${width}x${height}px < 48dp: ${describe(node)}"
                 }
             }
             if (node.config.getOrNull(SemanticsProperties.LiveRegion) != null) {
@@ -115,8 +129,16 @@ class AccessibilityScanTest {
     }
 
     private fun describe(node: SemanticsNode): String {
-        val text = node.config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }.orEmpty()
-        val description = node.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ").orEmpty()
+        val text =
+            node.config
+                .getOrNull(SemanticsProperties.Text)
+                ?.joinToString(" ") { it.text }
+                .orEmpty()
+        val description =
+            node.config
+                .getOrNull(SemanticsProperties.ContentDescription)
+                ?.joinToString(" ")
+                .orEmpty()
         val role = node.config.getOrNull(SemanticsProperties.Role)
         return "text=\"$text\" description=\"$description\" role=$role bounds=${node.size}"
     }
@@ -165,11 +187,15 @@ class AccessibilityScanTest {
         assertTrue(hasHeading())
         val expected = "1. ${firstStep.title.en}, done"
         val step =
-            compose.onNode(
-                SemanticsMatcher("step checkbox") { node ->
-                    node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().any { it == expected }
-                },
-            ).fetchSemanticsNode()
+            compose
+                .onNode(
+                    SemanticsMatcher("step checkbox") { node ->
+                        node.config
+                            .getOrNull(SemanticsProperties.ContentDescription)
+                            .orEmpty()
+                            .any { it == expected }
+                    },
+                ).fetchSemanticsNode()
         assertEquals(Role.Checkbox, step.config.getOrNull(SemanticsProperties.Role))
         assertEquals(ToggleableState.On, step.config.getOrNull(SemanticsProperties.ToggleableState))
         assertNotNull(step.config.getOrNull(SemanticsActions.OnClick))

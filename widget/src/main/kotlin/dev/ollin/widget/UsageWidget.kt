@@ -1,8 +1,10 @@
 package dev.ollin.widget
 
 import android.content.Context
+import android.content.res.Configuration
 import android.os.Build
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,6 +45,7 @@ import dev.ollin.core.limits.Countdown
 import dev.ollin.core.limits.minutesUntil
 import dev.ollin.core.model.UsageLevel
 import java.util.Locale
+import androidx.glance.color.ColorProvider as dayNightColor
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)
@@ -85,7 +88,7 @@ private fun Content(snapshot: WidgetSnapshot) {
         GlanceModifier
             .fillMaxSize()
             .appWidgetBackground()
-            .background(GlanceTheme.colors.widgetBackground)
+            .background(amoledBackground(context, GlanceTheme.colors.widgetBackground))
     // Rounded corners are drawn by Glance on API 31+ only, where the system radius exists.
     val rounded =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -157,4 +160,17 @@ private fun Note(text: String, error: Boolean = false) {
         text,
         style = TextStyle(color = if (error) GlanceTheme.colors.error else GlanceTheme.colors.onSurfaceVariant, fontSize = 12.sp),
     )
+}
+
+/**
+ * The theme's widget background by day and pure black at night, so the widget sits flush on
+ * AMOLED home screens. The day color is resolved once per render, like the rest of the content.
+ */
+private fun amoledBackground(context: Context, themed: ColorProvider): ColorProvider {
+    val dayConfig =
+        Configuration(context.resources.configuration).apply {
+            uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or Configuration.UI_MODE_NIGHT_NO
+        }
+    val day = themed.getColor(context.createConfigurationContext(dayConfig))
+    return dayNightColor(day = day, night = Color.Black)
 }

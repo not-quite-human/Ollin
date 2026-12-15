@@ -113,7 +113,7 @@ Goal: calm, quiet, content-first. Numbers and states are the visual focus; chrom
 
 **App icon**
 - Adaptive icon (both layers 108dp, artwork inside the 66dp safe zone) plus a **monochrome layer** for themed icons (Android 13+).
-- Simple geometric "O" monogram suggesting movement (e.g., a ring with a small gap or an orbiting dot), single neutral color on a light background. Must not resemble any existing brand's mark; check against well-known cloud/dev-tool logos.
+- Simple geometric "O" monogram suggesting movement (e.g., a ring with a small gap or an orbiting dot), single neutral color on a light background; in dark mode a light graphite mark on pure black (AMOLED). Must not resemble any existing brand's mark; check against well-known cloud/dev-tool logos.
 
 **Widget (Glance)**
 - `GlanceTheme` with dynamic colors on API 31+, fallback `ColorProviders` from our palette below 31.

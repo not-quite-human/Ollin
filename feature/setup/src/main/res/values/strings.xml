@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_add_title">Add a service</string>
+    <string name="setup_add_intro">Pick what you want to track. Sign-up always happens on the service\'s own website.</string>
+    <string name="setup_back">Back</string>
+    <string name="setup_connect_title">Connect your %1$s account</string>
+    <string name="setup_verified">Limits verified on %1$s</string>
+    <string name="setup_verified_old">Limits verified on %1$s. That was over 90 days ago; check the service\'s page for changes.</string>
+    <string name="setup_steps">Steps</string>
+    <string name="setup_open_link">Open page</string>
+    <string name="setup_scopes">Key permissions</string>
+    <string name="setup_scopes_intro">Give the key only these permissions:</string>
+    <string name="setup_no_api">There is no API Ollin can read for this service. Ollin shows its limits and reset times.</string>
+    <string name="setup_nickname">Nickname</string>
+    <string name="setup_nickname_hint">Shown on your dashboard instead of the service name, e.g. \"My portfolio\".</string>
+    <string name="setup_add_connection">Add connection</string>
+    <string name="setup_card_note">A payment card is required at sign-up.</string>
+    <string name="setup_step_done">%1$s, done</string>
+    <string name="setup_step_not_done">%1$s, not done</string>
+</resources>

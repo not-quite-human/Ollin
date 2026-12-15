@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_static_hosting">Statik barındırma</string>
+    <string name="category_serverless">Sunucusuz fonksiyonlar</string>
+    <string name="category_web_service">Web hizmetleri</string>
+    <string name="category_postgres">Postgres veritabanı</string>
+    <string name="category_ai_api">Yapay zekâ API\'si</string>
+    <string name="category_gpu_notebook">GPU not defteri</string>
+    <string name="category_dynamic_dns">Dinamik DNS</string>
+    <string name="category_cloud_credits">Bulut kredisi</string>
+
+    <string name="source_api">API</string>
+    <string name="source_estimate">Tahmin</string>
+    <string name="source_manual">Elle</string>
+    <string name="source_unknown">Bilinmiyor</string>
+
+    <string name="level_warning">Yüzde 80\'in üzerinde kullanıldı</string>
+    <string name="level_critical">Limite çok yakın</string>
+
+    <plurals name="unit_build"><item quantity="one">derleme</item><item quantity="other">derleme</item></plurals>
+    <plurals name="unit_request"><item quantity="one">istek</item><item quantity="other">istek</item></plurals>
+    <plurals name="unit_neuron"><item quantity="one">nöron</item><item quantity="other">nöron</item></plurals>
+    <plurals name="unit_hour"><item quantity="one">saat</item><item quantity="other">saat</item></plurals>
+    <plurals name="unit_cu_hour"><item quantity="one">CU-saat</item><item quantity="other">CU-saat</item></plurals>
+    <plurals name="unit_project"><item quantity="one">proje</item><item quantity="other">proje</item></plurals>
+    <plurals name="unit_gigabyte"><item quantity="one">GB</item><item quantity="other">GB</item></plurals>
+    <plurals name="unit_megabyte"><item quantity="one">MB</item><item quantity="other">MB</item></plurals>
+    <plurals name="unit_day"><item quantity="one">gün</item><item quantity="other">gün</item></plurals>
+    <plurals name="unit_count"><item quantity="one">adet</item><item quantity="other">adet</item></plurals>
+</resources>

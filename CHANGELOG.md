@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to Ollin. Releases are created by `.github/workflows/android-release.yml`; this file is updated at the end of every phase.
+
+## [Unreleased]
+
+### Phase 1 – Skeleton and automation fit (2026-12-15)
+
+- Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, `build-logic/` convention plugins, version catalog.
+- `brandCheck` (service names from `limits/limits.json` must not appear in resources or store text) with its own tests; `copyLimitsToAssets` via the AGP Variant API.
+- `limits/schema.json` (draft 2020-12) and `limits/limits.json` v1: 9 connectors verified on 2026-12-15 against the official pages listed in each `sourceUrls`. Not included yet: Kaggle (no official source for GPU/TPU quotas), DuckDNS subdomain cap (not on the spec page).
+- `:core:limits` parser + app-side validation; test that parses the real file (used by `Publish limits`).
+- Reset-rule calculator (Daily, Weekly, MonthlyCalendar, Rolling, ExpiresAt, None) with DST, month-end, leap-year and Sunday tests; TR/EN countdown text.
+- Design system: graphite palette (3 contrast levels × light/dark), opt-in dynamic color, Inter variable font, tabular figures, Material Symbols, usage card with merged accessibility semantics; Roborazzi screenshots.
+- Navigation shell (adaptive navigation suite), settings (time zone, refresh interval, dynamic color, contrast, language, limits URL), About with the independence disclaimer, Licenses.
+- Offline dashboard (cards per limit, closest to the limit first, minute countdowns in the user's zone, remove with confirmation) and add-connection flow with setup guides from config and saved checklist progress.
+- CI: `detekt` removed from `GRADLE_TASKS` (owner decision D1) until a stable Detekt supports Kotlin 2.5.
+
+### Deviations from docs
+
+- `compileSdk` 37.1 (Compose BOM 2026.12.00 requires it); `targetSdk` 37.
+- Robolectric screenshot tests run on SDK 34 because SDK 35+ needs Java 21 and CI uses JDK 17.

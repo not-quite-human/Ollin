@@ -45,43 +45,51 @@ data class UsageCardState(
 
 /** Usage card anatomy from the design rules: nickname, category, bar, value, reset, source badge. */
 @Composable
-fun UsageCard(state: UsageCardState, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
+fun UsageCard(
+    state: UsageCardState,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
+) {
     val content: @Composable () -> Unit = {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(Spacing.l)
-                .clearAndSetSemantics {
-                    contentDescription = state.spokenSummary
-                    state.progress?.let { progressBarRangeInfo = ProgressBarRangeInfo(it.coerceIn(0f, 1f), 0f..1f) }
-                },
-            verticalArrangement = Arrangement.spacedBy(Spacing.s),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                Icon(
-                    painterResource(state.categoryIcon),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(24.dp),
-                )
-                Column(Modifier.weight(1f)) {
-                    Text(state.nickname, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Text(
-                        state.categoryLabel + " · " + state.metricLabel,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        Row(verticalAlignment = Alignment.Top) {
+            Column(
+                Modifier
+                    .weight(1f)
+                    .padding(Spacing.l)
+                    .clearAndSetSemantics {
+                        contentDescription = state.spokenSummary
+                        state.progress?.let { progressBarRangeInfo = ProgressBarRangeInfo(it.coerceIn(0f, 1f), 0f..1f) }
+                    },
+                verticalArrangement = Arrangement.spacedBy(Spacing.s),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    Icon(
+                        painterResource(state.categoryIcon),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(24.dp),
                     )
+                    Column(Modifier.weight(1f)) {
+                        Text(state.nickname, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            state.categoryLabel + " · " + state.metricLabel,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
+                state.progress?.let { UsageBar(it, state.level) }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    Text(state.valueText, style = MaterialTheme.typography.bodyMedium.tabular(), modifier = Modifier.weight(1f))
+                    SourceBadge(state.sourceLabel)
+                }
+                state.resetText?.let {
+                    Text(it, style = MaterialTheme.typography.bodySmall.tabular(), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (state.levelText != null) LevelLabel(state.level, state.levelText)
             }
-            state.progress?.let { UsageBar(it, state.level) }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                Text(state.valueText, style = MaterialTheme.typography.bodyMedium.tabular(), modifier = Modifier.weight(1f))
-                SourceBadge(state.sourceLabel)
-            }
-            state.resetText?.let {
-                Text(it, style = MaterialTheme.typography.bodySmall.tabular(), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            if (state.levelText != null) LevelLabel(state.level, state.levelText)
+            trailing?.invoke()
         }
     }
     if (onClick != null) {

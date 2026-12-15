@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -21,6 +22,8 @@ import dev.ollin.feature.dashboard.DashboardDestination
 import dev.ollin.feature.dashboard.dashboardGraph
 import dev.ollin.feature.settings.SettingsDestination
 import dev.ollin.feature.settings.settingsGraph
+import dev.ollin.feature.setup.AddConnectionDestination
+import dev.ollin.feature.setup.setupGraph
 import kotlin.reflect.KClass
 
 private enum class TopLevel(
@@ -30,6 +33,7 @@ private enum class TopLevel(
     @DrawableRes val icon: Int,
 ) {
     DASHBOARD(DashboardDestination, DashboardDestination::class, R.string.nav_dashboard, OllinIcons.Dashboard),
+    ADD(AddConnectionDestination, AddConnectionDestination::class, R.string.nav_add, OllinIcons.Add),
     SETTINGS(SettingsDestination, SettingsDestination::class, R.string.nav_settings, OllinIcons.Settings),
 }
 
@@ -45,13 +49,7 @@ fun OllinApp(versionName: String) {
                 val selected = current?.hierarchy?.any { it.hasRoute(item.routeClass) } == true
                 item(
                     selected = selected,
-                    onClick = {
-                        navController.navigate(item.route) {
-                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
+                    onClick = { navController.navigateTopLevel(item.route) },
                     icon = { Icon(painterResource(item.icon), contentDescription = null) },
                     label = { Text(stringResource(item.label)) },
                 )
@@ -59,8 +57,16 @@ fun OllinApp(versionName: String) {
         },
     ) {
         NavHost(navController, startDestination = DashboardDestination) {
-            dashboardGraph()
+            dashboardGraph(onAdd = { navController.navigateTopLevel(AddConnectionDestination) })
+            setupGraph(navController, onConnectionAdded = { navController.navigateTopLevel(DashboardDestination) })
             settingsGraph(navController, versionName)
         }
     }
 }
+
+private fun NavController.navigateTopLevel(route: Any) =
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }

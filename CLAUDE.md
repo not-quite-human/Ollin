@@ -1,7 +1,5 @@
 # CLAUDE.md – Ollin
 
-> Seed version written before any code exists. Claude: replace the `TODO(Phase 1)` parts with real facts at the end of Phase 1 and keep this file under ~200 lines. Detail goes in `.claude/rules/`.
-
 ## What this is
 
 Ollin is a calm, minimal native Android app (100% Kotlin, Jetpack Compose) by **Tuğra Çimen**. It monitors and manages the free-tier developer services one person uses (static hosting, serverless, Postgres, AI APIs, GPU notebooks, dynamic DNS): usage vs. limits, reset countdowns, setup guides, alerts, a widget. No backend: the app calls each service's official API directly.
@@ -10,7 +8,7 @@ Ollin is a calm, minimal native Android app (100% Kotlin, Jetpack Compose) by **
 
 - `docs/AGENT_BRIEF.md` – full product and engineering brief (source of truth for scope)
 - `docs/ACTIONS.md` – what GitHub Actions already automates and what the repo must provide for it
-- `docs/PLAN.md` – your plan; create it first (TODO(Phase 1))
+- `docs/PLAN.md` – build plan, verified endpoints, owner decisions (§9a), open questions (§10)
 - `docs/research/marka-tasarim-otomasyon.md` – research behind brand/design/automation choices (Turkish)
 
 ## Hard rules (never break)
@@ -46,13 +44,21 @@ python3 .github/scripts/data_check.py links --file limits/limits.json
 
 ## Stack (verify versions against official release notes before use)
 
-Kotlin + Coroutines/Flow · AGP 9.5.x / Gradle 9.6+ / JDK 17 · Compose Material 3 1.5.x (stable only) · Material 3 Adaptive 1.3.x · Navigation Compose (type-safe) · Hilt · Room · DataStore · WorkManager · Glance 1.2.x · Ktor or Retrofit+OkHttp (one) · kotlinx.serialization · Tink + Android Keystore · Spotless/ktlint · Detekt · Roborazzi. minSdk 26, target/compile = latest stable.
+Versions live in `gradle/libs.versions.toml` (Dependabot bumps them; never by hand). Kotlin 2.5 · AGP 9.5.3 (built-in Kotlin) · Gradle 9.9.4 · JDK 17 on CI · Compose BOM 2026.12.00 (Material 3 1.5.0) · Adaptive 1.3 · Navigation Compose (type-safe) · Hilt 2.61 · Room 2.8 · DataStore · WorkManager · Glance 1.2 · **Ktor 3 + OkHttp engine** · kotlinx.serialization · Tink + Android Keystore · Spotless/ktlint · Roborazzi. Detekt deferred (PLAN D1). minSdk 26, compileSdk 37.1, targetSdk 37.
 
 ## Module map
 
 <!-- TODO(Phase 1): replace with the real map and one line per module. -->
 
-`:app` · `:core:{model,data,network,database,security,designsystem,limits}` · `:feature:{dashboard,setup,credentials,alerts,settings}` · `:widget` · `:connector:<name>` · `build-logic/` (convention plugins + `brandCheck`, `copyLimitsToAssets`)
+- `:app` – single activity, Hilt app, `NavigationSuiteScaffold` + NavHost (`ui/OllinApp.kt`).
+- `:core:model` – pure Kotlin (Category, ConnectorId, MetricSource, UsageLevel, UserSettings, Connection).
+- `:core:limits` – limits.json model + `LimitsParser`, `ResetRule.nextReset`, `Countdown`.
+- `:core:designsystem` – theme (graphite schemes, Inter, `tabular()`), `Spacing`, `OllinIcons`, `UsageCard`, label helpers, wrappers for experimental M3 APIs (`OllinTopBar`, `OllinSegmentedChoice`).
+- `:core:database` – Room (`connections`, `setup_progress`), schemas in `core/database/schemas/`.
+- `:core:data` – repositories (settings DataStore, bundled limits asset, connections), `buildUsageItems`.
+- `:feature:{dashboard,setup,settings}` – screens + ViewModels + `*Destination` routes and `*Graph()` builders.
+- Planned: `:core:{network,security}`, `:feature:{credentials,alerts}`, `:widget`, `:connector:<name>`.
+- `build-logic/convention` – plugins `ollin.android.{application,library,compose,feature}`, `ollin.{hilt,room,jvm.library,roborazzi,brand}`; tasks `brandCheck`, `copyLimitsToAssets`.
 
 ## Conventions
 
@@ -76,6 +82,14 @@ Kotlin + Coroutines/Flow · AGP 9.5.x / Gradle 9.6+ / JDK 17 · Compose Material
 Run the full local check above (and the limits commands if `limits/` changed), report the real output, and say what you could not verify.
 
 ## Gotchas
+
+- Robolectric tests use `@Config(sdk = [34])`: SDK 35+ needs Java 21, CI runs JDK 17.
+- Hilt 2.61 can't read Kotlin 2.5 metadata on its own; the hilt convention adds `kotlin-metadata-jvm` to `ksp` and `annotationProcessor`.
+- Pure-Kotlin modules get a `testDebugUnitTest` alias so CI's task list runs their tests.
+- Gradle fails on "no tests discovered" by default; Android test tasks set `failOnNoDiscoveredTests = false` because Hilt/KSP generate test sources.
+- `compileSdk` must be 37.1+ for Compose 1.13; set through `compileSdk { version = release(37) { minorApiLevel = 1 } }`.
+- Service names only in `limits/limits.json` (`displayName`) and connector code; `brandCheck` scans `src/main/res`.
+- Screenshots: change design on purpose → `./gradlew recordRoborazziDebug`, look at the PNGs, commit them.
 
 <!-- TODO: add real gotchas here as you hit them (build quirks, flaky tests, API surprises). Keep each to one line. -->
 

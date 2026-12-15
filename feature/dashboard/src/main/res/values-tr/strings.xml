@@ -3,4 +3,23 @@
     <string name="dashboard_title">Genel bakış</string>
     <string name="dashboard_empty_title">Henüz bağlantı yok</string>
     <string name="dashboard_empty_body">Kullanımını, limitlerini ve sıfırlanma zamanlarını burada görmek için bir hizmet ekle.</string>
+    <string name="dashboard_add">Hizmet ekle</string>
+    <string name="dashboard_section_usage">Kullanım, limite en yakın önce</string>
+    <string name="dashboard_value_of_limit">%1$s / %2$s</string>
+    <string name="dashboard_limit_only">Limit: %1$s</string>
+    <string name="dashboard_not_refreshed">Limit: %1$s · henüz yenilenmedi</string>
+    <string name="dashboard_not_available">Hizmetin API\'si bu veriyi sağlamıyor</string>
+    <string name="dashboard_varies">Limit değişken; hizmetin sayfasına bak</string>
+    <string name="dashboard_resets_in">Sıfırlanma: %1$s (%2$s)</string>
+    <string name="dashboard_expires_in">Bitiş: %1$s (%2$s)</string>
+    <string name="dashboard_pauses_in">Duraklatma: %1$s (%2$s)</string>
+    <string name="dashboard_expired">Süresi doldu (%1$s)</string>
+    <string name="dashboard_spoken">%1$s, %2$s, %3$s, %4$s</string>
+    <string name="dashboard_spoken_percent">yüzde %1$d</string>
+    <string name="dashboard_more">%1$s için diğer seçenekler</string>
+    <string name="dashboard_delete">Bağlantıyı kaldır</string>
+    <string name="dashboard_delete_title">\"%1$s\" kaldırılsın mı?</string>
+    <string name="dashboard_delete_body">Bağlantı ve kayıtlı ilerlemesi bu cihazdan silinir. Hizmetin kendisinde hiçbir şey değişmez.</string>
+    <string name="dashboard_delete_confirm">Kaldır</string>
+    <string name="dashboard_cancel">Vazgeç</string>
 </resources>

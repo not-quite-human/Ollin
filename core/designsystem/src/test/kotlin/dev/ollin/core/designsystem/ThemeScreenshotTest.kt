@@ -17,7 +17,8 @@ import org.robolectric.annotation.GraphicsMode
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [36], qualifiers = "w360dp-h200dp-xxhdpi")
+// Robolectric needs Java 21 for SDK 35+; CI runs JDK 17.
+@Config(sdk = [34], qualifiers = "w360dp-h200dp-xxhdpi")
 class ThemeScreenshotTest {
     @Test fun themeSample() =
         listOf(false, true).forEach { dark ->

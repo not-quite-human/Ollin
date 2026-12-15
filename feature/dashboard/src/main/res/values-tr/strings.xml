@@ -19,8 +19,18 @@
     <string name="dashboard_more">%1$s için diğer seçenekler</string>
     <string name="dashboard_delete">Bağlantıyı kaldır</string>
     <string name="dashboard_delete_title">\"%1$s\" kaldırılsın mı?</string>
-    <string name="dashboard_delete_body">Bağlantı ve kayıtlı ilerlemesi bu cihazdan silinir. Hizmetin kendisinde hiçbir şey değişmez.</string>
+    <string name="dashboard_delete_body">Bağlantı, kayıtlı kimlik bilgileri ve önbellekteki kullanım verileri bu cihazdan silinir. Hizmetin kendisinde hiçbir şey değişmez.</string>
     <string name="dashboard_delete_confirm">Kaldır</string>
     <string name="dashboard_cancel">Vazgeç</string>
     <string name="dashboard_credentials">Kimlik bilgileri</string>
+    <string name="dashboard_refresh">Şimdi yenile</string>
+    <string name="dashboard_last_refresh">Son yenileme: %1$s</string>
+    <string name="dashboard_never_refreshed">Henüz yenilenmedi. Aşağı çekin veya yenile düğmesine dokunun.</string>
+    <string name="dashboard_error_auth">Kimlik bilgileri reddedildi; yeniden girin</string>
+    <string name="dashboard_error_rate_limited">Çok fazla istek; daha sonra yeniden denenecek</string>
+    <string name="dashboard_error_network">Hizmete ulaşılamadı</string>
+    <string name="dashboard_error_service_down">Hizmette bir sorun var</string>
+    <string name="dashboard_error_not_found">Hizmette bulunamadı; hesap kimliğini kontrol edin</string>
+    <string name="dashboard_error_no_credentials">Kullanımı okumak için kimlik bilgilerini ekleyin</string>
+    <string name="dashboard_error_other">Yenileme başarısız oldu</string>
 </resources>

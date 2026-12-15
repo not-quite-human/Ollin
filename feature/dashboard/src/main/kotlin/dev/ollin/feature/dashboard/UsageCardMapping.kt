@@ -24,7 +24,7 @@ import dev.ollin.core.designsystem.R as DesignR
 
 /** Turns a dashboard item into card text. Only nickname + category label; never a service name. */
 @Composable
-internal fun usageCardState(item: UsageItem, zone: ZoneId, now: Instant): UsageCardState {
+internal fun usageCardState(item: UsageItem, zone: ZoneId, now: Instant, showError: Boolean = true): UsageCardState {
     val locale = currentLocale()
     val category = categoryLabel(item.connector.category)
     val limit = item.limit.limit
@@ -32,6 +32,11 @@ internal fun usageCardState(item: UsageItem, zone: ZoneId, now: Instant): UsageC
     val expired = item.limit.reset is ResetRule.ExpiresAt && reset != null && !reset.isAfter(now)
 
     val value = item.value
+    // Categories without an API credential (limit + countdown only) never show a refresh error.
+    val error =
+        item.connection.lastError
+            ?.takeIf { showError && item.connector.credential != null }
+            ?.let { errorText(it) }
     val limitText = limit?.let { amountWithUnit(it, item.limit.unit) }
     val valueText =
         when {
@@ -76,7 +81,7 @@ internal fun usageCardState(item: UsageItem, zone: ZoneId, now: Instant): UsageC
             else -> null
         }
     val percentText = item.percent?.let { stringResource(R.string.dashboard_spoken_percent, it.roundToInt()) } ?: sourceLabel(item.source)
-    val metric = localized(item.limit.label)
+    val metric = localized(item.limit.label).let { label -> item.resourceLabel?.let { "$label · $it" } ?: label }
     return UsageCardState(
         nickname = item.connection.nickname,
         categoryLabel = category,
@@ -88,13 +93,29 @@ internal fun usageCardState(item: UsageItem, zone: ZoneId, now: Instant): UsageC
         sourceLabel = sourceLabel(item.source),
         level = level,
         levelText = levelText,
+        errorText = error,
         spokenSummary =
             stringResource(
                 R.string.dashboard_spoken,
                 item.connection.nickname,
                 category,
                 metric,
-                listOfNotNull(percentText, resetText).joinToString(", "),
+                listOfNotNull(percentText, resetText, error).joinToString(", "),
             ),
     )
 }
+
+/** Maps a stored refresh error code to an actionable message. Codes come from ConnectorError. */
+@Composable
+private fun errorText(code: String): String =
+    stringResource(
+        when (code) {
+            "auth" -> R.string.dashboard_error_auth
+            "rate-limited" -> R.string.dashboard_error_rate_limited
+            "network" -> R.string.dashboard_error_network
+            "service-down" -> R.string.dashboard_error_service_down
+            "not-found" -> R.string.dashboard_error_not_found
+            "no-credentials" -> R.string.dashboard_error_no_credentials
+            else -> R.string.dashboard_error_other
+        },
+    )

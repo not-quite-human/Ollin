@@ -32,22 +32,39 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.ollin.core.data.usage.UsageItem
 import dev.ollin.core.designsystem.component.OllinIcons
+import dev.ollin.core.designsystem.component.OllinPullToRefresh
 import dev.ollin.core.designsystem.component.OllinTopBar
 import dev.ollin.core.designsystem.component.SectionHeader
 import dev.ollin.core.designsystem.component.UsageCard
+import dev.ollin.core.designsystem.component.currentLocale
 import dev.ollin.core.designsystem.theme.Spacing
 import dev.ollin.core.model.Connection
+import java.time.format.DateTimeFormatter
 
 @Composable
 fun DashboardRoute(onAdd: () -> Unit, onCredentials: (Long) -> Unit, viewModel: DashboardViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    DashboardScreen(state, onAdd = onAdd, onDelete = viewModel::delete, onCredentials = onCredentials)
+    DashboardScreen(state, onAdd = onAdd, onDelete = viewModel::delete, onCredentials = onCredentials, onRefresh = viewModel::refresh)
 }
 
 @Composable
-fun DashboardScreen(state: DashboardUiState, onAdd: () -> Unit, onDelete: (Long) -> Unit, onCredentials: (Long) -> Unit = {}) {
+fun DashboardScreen(
+    state: DashboardUiState,
+    onAdd: () -> Unit,
+    onDelete: (Long) -> Unit,
+    onCredentials: (Long) -> Unit = {},
+    onRefresh: () -> Unit = {},
+) {
     var pendingDelete by remember { mutableStateOf<Connection?>(null) }
-    Scaffold(topBar = { OllinTopBar(stringResource(R.string.dashboard_title)) }) { padding ->
+    Scaffold(topBar = {
+        OllinTopBar(stringResource(R.string.dashboard_title), actions = {
+            if (state is DashboardUiState.Content) {
+                IconButton(onClick = onRefresh, enabled = !state.refreshing) {
+                    Icon(painterResource(OllinIcons.Refresh), contentDescription = stringResource(R.string.dashboard_refresh))
+                }
+            }
+        })
+    }) { padding ->
         when (state) {
             DashboardUiState.Loading -> {
                 Box(Modifier.fillMaxSize().padding(padding))
@@ -58,19 +75,24 @@ fun DashboardScreen(state: DashboardUiState, onAdd: () -> Unit, onDelete: (Long)
             }
 
             is DashboardUiState.Content -> {
-                LazyColumn(
-                    Modifier.fillMaxSize().padding(padding),
-                    contentPadding = PaddingValues(horizontal = Spacing.screenMargin, vertical = Spacing.s),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.cardGap),
-                ) {
-                    item { SectionHeader(stringResource(R.string.dashboard_section_usage)) }
-                    items(state.items, key = { "${it.connection.id}/${it.limit.key}" }) { item ->
-                        UsageCard(usageCardState(item, state.zone, state.now), trailing = {
-                            CardMenu(item, onCredentials = { onCredentials(item.connection.id) }, onRemove = {
-                                pendingDelete =
-                                    item.connection
+                OllinPullToRefresh(state.refreshing, onRefresh, Modifier.fillMaxSize().padding(padding)) {
+                    LazyColumn(
+                        Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(horizontal = Spacing.screenMargin, vertical = Spacing.s),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.cardGap),
+                    ) {
+                        item { LastRefresh(state) }
+                        item { SectionHeader(stringResource(R.string.dashboard_section_usage)) }
+                        // A refresh error belongs to the connection: show it once, on its first card.
+                        val firstOfConnection = state.items.distinctBy { it.connection.id }.toSet()
+                        items(state.items, key = { "${it.connection.id}/${it.limit.key}" }) { item ->
+                            UsageCard(usageCardState(item, state.zone, state.now, showError = item in firstOfConnection), trailing = {
+                                CardMenu(item, onCredentials = { onCredentials(item.connection.id) }, onRemove = {
+                                    pendingDelete =
+                                        item.connection
+                                })
                             })
-                        })
+                        }
                     }
                 }
             }
@@ -118,6 +140,19 @@ private fun CardMenu(item: UsageItem, onCredentials: () -> Unit, onRemove: () ->
             )
         }
     }
+}
+
+@Composable
+private fun LastRefresh(state: DashboardUiState.Content) {
+    val locale = currentLocale()
+    val text =
+        state.lastRefresh?.let {
+            stringResource(
+                R.string.dashboard_last_refresh,
+                DateTimeFormatter.ofPattern("d MMM HH:mm", locale).format(it.atZone(state.zone)),
+            )
+        } ?: stringResource(R.string.dashboard_never_refreshed)
+    Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable

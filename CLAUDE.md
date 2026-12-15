@@ -54,11 +54,13 @@ Versions live in `gradle/libs.versions.toml` (Dependabot bumps them; never by ha
 - `:core:model` – pure Kotlin (Category, ConnectorId, MetricSource, UsageLevel, UserSettings, Connection).
 - `:core:limits` – limits.json model + `LimitsParser`, `ResetRule.nextReset`, `Countdown`.
 - `:core:designsystem` – theme (graphite schemes, Inter, `tabular()`), `Spacing`, `OllinIcons`, `UsageCard`, label helpers, wrappers for experimental M3 APIs (`OllinTopBar`, `OllinSegmentedChoice`).
-- `:core:database` – Room (`connections`, `setup_progress`), schemas in `core/database/schemas/`.
+- `:core:database` – Room v2 (`connections`, `setup_progress`, `metrics`), auto-migrations, schemas in `core/database/schemas/`.
 - `:core:security` – `CredentialStore` (Tink AES256-GCM, Android Keystore master key, encrypted blobs in DataStore `credentials`, connection id as associated data).
-- `:core:data` – repositories (settings DataStore, bundled limits asset, connections), `buildUsageItems`, `Connector` interface + `ConnectorRegistry` (Hilt `Set<Connector>` multibinding), `DataWiper`.
+- `:core:network` – `Connector` contract, `ConnectorError`, `connectorCall` (status → typed error), `HttpClients` (HTTPS only, redacting debug logger), `NetworkModule`.
+- `:core:data` – repositories (settings DataStore, limits: bundled + newer remote copy, connections, metrics cache), `buildUsageItems`, `ConnectorRegistry` (Hilt `Set<Connector>` multibinding), `UsageRefresher`, `RefreshWorker` + `RefreshScheduler`, `RemoteLimitsUpdater`, `DataWiper`.
+- `:connector:{cloudflare,render,neon,supabase,gemini}` – read-only connectors bound with `@IntoSet`; fixtures in `src/test/resources`.
 - `:feature:{dashboard,setup,settings,credentials}` – screens + ViewModels + `*Destination` routes and `*Graph()` builders.
-- Planned: `:core:network`, `:feature:alerts`, `:widget`, `:connector:<name>`.
+- Planned: `:feature:alerts`, `:widget`, `:connector:duckdns`.
 - `build-logic/convention` – plugins `ollin.android.{application,library,compose,feature}`, `ollin.{hilt,room,jvm.library,roborazzi,brand}`; tasks `brandCheck`, `copyLimitsToAssets`.
 
 ## Conventions

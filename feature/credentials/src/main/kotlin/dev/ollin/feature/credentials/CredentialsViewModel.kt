@@ -6,12 +6,12 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.ollin.core.data.connections.ConnectionRepository
-import dev.ollin.core.data.connector.ConnectorError
 import dev.ollin.core.data.connector.ConnectorRegistry
 import dev.ollin.core.data.limits.LimitsRepository
 import dev.ollin.core.data.settings.SettingsRepository
 import dev.ollin.core.limits.ConnectorConfig
 import dev.ollin.core.model.Connection
+import dev.ollin.core.network.ConnectorError
 import dev.ollin.core.security.CredentialStore
 import dev.ollin.core.security.Credentials
 import kotlinx.coroutines.flow.MutableStateFlow

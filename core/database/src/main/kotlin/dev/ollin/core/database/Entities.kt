@@ -22,3 +22,18 @@ data class SetupProgressEntity(
     val stepId: String,
     val done: Boolean,
 )
+
+/** Latest reading of one limit key for one connection. Replaced on every successful refresh. */
+@Entity(tableName = "metrics", primaryKeys = ["connectionId", "key"])
+data class MetricEntity(
+    val connectionId: Long,
+    val key: String,
+    val value: Double?,
+    val source: String,
+    val resourceLabel: String?,
+    val lastActivity: Long?,
+    val expiresAt: Long?,
+    val createdAt: Long?,
+    val resetAt: Long?,
+    val fetchedAt: Long,
+)

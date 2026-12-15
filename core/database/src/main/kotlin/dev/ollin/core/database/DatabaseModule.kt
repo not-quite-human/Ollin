@@ -24,4 +24,6 @@ object DatabaseModule {
     @Provides fun connectionDao(db: OllinDatabase) = db.connectionDao()
 
     @Provides fun setupProgressDao(db: OllinDatabase) = db.setupProgressDao()
+
+    @Provides fun metricDao(db: OllinDatabase) = db.metricDao()
 }

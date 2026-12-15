@@ -19,8 +19,18 @@
     <string name="dashboard_more">More options for %1$s</string>
     <string name="dashboard_delete">Remove connection</string>
     <string name="dashboard_delete_title">Remove \"%1$s\"?</string>
-    <string name="dashboard_delete_body">This removes the connection and its saved progress from this device. Nothing changes on the service itself.</string>
+    <string name="dashboard_delete_body">This removes the connection, its saved credentials and cached usage from this device. Nothing changes on the service itself.</string>
     <string name="dashboard_delete_confirm">Remove</string>
     <string name="dashboard_cancel">Cancel</string>
     <string name="dashboard_credentials">Credentials</string>
+    <string name="dashboard_refresh">Refresh now</string>
+    <string name="dashboard_last_refresh">Last refreshed %1$s</string>
+    <string name="dashboard_never_refreshed">Not refreshed yet. Pull down or tap refresh.</string>
+    <string name="dashboard_error_auth">Credentials were rejected; enter them again</string>
+    <string name="dashboard_error_rate_limited">Too many requests; will try again later</string>
+    <string name="dashboard_error_network">Couldn\'t reach the service</string>
+    <string name="dashboard_error_service_down">The service is having problems</string>
+    <string name="dashboard_error_not_found">Not found on the service; check the account ID</string>
+    <string name="dashboard_error_no_credentials">Add credentials to read usage</string>
+    <string name="dashboard_error_other">Refresh failed</string>
 </resources>

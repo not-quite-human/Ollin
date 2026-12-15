@@ -1,7 +1,9 @@
-package dev.ollin.core.data.connector
+package dev.ollin.core.network
 
 import dev.ollin.core.model.ConnectorId
+import dev.ollin.core.model.MetricSource
 import dev.ollin.core.security.Credentials
+import java.time.Instant
 
 /** What a successful credential check tells us. Never contains the secret itself. */
 data class AccountInfo(val label: String?)
@@ -37,12 +39,23 @@ interface Connector {
 
     /** Cheap, read-only call made only when the user taps Test. */
     suspend fun validate(id: ConnectorId, credentials: Credentials): Result<AccountInfo>
+
+    /** Read-only usage for every limit key of [id] the API can report. Never billable. */
+    suspend fun fetchUsage(id: ConnectorId, credentials: Credentials, now: Instant): Result<List<MetricReading>>
 }
 
-/** Looks up the connector for a config id. */
-class ConnectorRegistry(private val connectors: Set<Connector>) {
-    fun find(id: ConnectorId): Connector? = connectors.firstOrNull { id in it.ids }
-
-    suspend fun validate(id: ConnectorId, credentials: Credentials): Result<AccountInfo> =
-        find(id)?.validate(id, credentials) ?: Result.failure(ConnectorError.NotAvailable())
-}
+/**
+ * One value for one limit key of a connection. Per-resource limits report the resource closest
+ * to its limit, named in [resourceLabel].
+ */
+data class MetricReading(
+    val key: String,
+    val value: Double?,
+    val source: MetricSource,
+    val resourceLabel: String? = null,
+    val lastActivity: Instant? = null,
+    val expiresAt: Instant? = null,
+    val createdAt: Instant? = null,
+    /** Overrides the config's reset (e.g. a billing period end reported by the API). */
+    val resetAt: Instant? = null,
+)

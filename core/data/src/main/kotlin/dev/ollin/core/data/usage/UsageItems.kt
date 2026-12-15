@@ -19,12 +19,14 @@ data class UsageItem(
     val value: Double?,
     val source: MetricSource,
     val nextReset: Instant?,
+    /** For per-resource limits: the resource closest to its limit (the user's own name for it). */
+    val resourceLabel: String? = null,
 ) {
     val percent: Double? get() = usagePercent(value, limit.limit)
     val level: UsageLevel get() = UsageLevel.of(percent)
 }
 
-/** Latest known value of a metric. Filled by connectors in Phase 3. */
+/** Latest known value of a metric, as cached from the last refresh. */
 data class MetricValue(
     val value: Double?,
     val source: MetricSource,
@@ -32,6 +34,9 @@ data class MetricValue(
     val expiresAt: Instant? = null,
     /** Creation time of the resource on the service (not of the Ollin connection). */
     val createdAt: Instant? = null,
+    val resourceLabel: String? = null,
+    /** Reset reported by the service; wins over the config rule. */
+    val resetAt: Instant? = null,
 )
 
 /**
@@ -55,8 +60,9 @@ fun buildUsageItems(
                     limit = limit,
                     value = known?.value,
                     source = if (known?.value != null) known.source else limit.source,
+                    resourceLabel = known?.resourceLabel,
                     nextReset =
-                        limit.reset.nextReset(
+                        known?.resetAt?.takeIf { it.isAfter(now) } ?: limit.reset.nextReset(
                             now = now,
                             lastActivity = known?.lastActivity,
                             expiresAt = known?.expiresAt,

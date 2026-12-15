@@ -1,0 +1,5 @@
+[
+  {"cursor":"c1","postgres":{"id":"dpg-0001","name":"notes-db","plan":"free","createdAt":"2026-11-25T12:00:00Z","updatedAt":"2026-11-25T12:00:00Z","expiresAt":"2026-12-25T12:00:00Z","status":"available","suspended":"not_suspended","region":"frankfurt"}},
+  {"cursor":"c2","postgres":{"id":"dpg-0002","name":"older-db","plan":"free","createdAt":"2026-11-20T12:00:00Z","updatedAt":"2026-11-20T12:00:00Z","expiresAt":"2026-12-20T12:00:00Z","status":"available","suspended":"not_suspended","region":"oregon"}},
+  {"cursor":"c3","postgres":{"id":"dpg-0003","name":"paid-db","plan":"basic_256mb","createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z","status":"available","suspended":"not_suspended","region":"oregon"}}
+]

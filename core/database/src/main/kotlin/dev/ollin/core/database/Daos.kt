@@ -3,6 +3,7 @@ package dev.ollin.core.database
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
@@ -22,6 +23,31 @@ interface ConnectionDao {
 
     @Query("DELETE FROM connections WHERE id = :id")
     suspend fun delete(id: Long)
+
+    @Query("UPDATE connections SET lastRefreshAt = :at, lastError = :error WHERE id = :id")
+    suspend fun setRefreshResult(id: Long, at: Long, error: String?)
+
+    @Query("UPDATE connections SET lastError = :error WHERE id = :id")
+    suspend fun setError(id: Long, error: String?)
+}
+
+@Dao
+interface MetricDao {
+    @Query("SELECT * FROM metrics")
+    fun observeAll(): Flow<List<MetricEntity>>
+
+    @Query("DELETE FROM metrics WHERE connectionId = :connectionId")
+    suspend fun deleteFor(connectionId: Long)
+
+    @Upsert
+    suspend fun upsert(metrics: List<MetricEntity>)
+
+    /** Readings of one connection are replaced as a whole, so a key the service stopped reporting disappears. */
+    @Transaction
+    suspend fun replace(connectionId: Long, metrics: List<MetricEntity>) {
+        deleteFor(connectionId)
+        upsert(metrics)
+    }
 }
 
 @Dao

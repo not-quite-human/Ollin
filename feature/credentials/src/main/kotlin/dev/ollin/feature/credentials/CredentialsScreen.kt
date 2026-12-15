@@ -36,12 +36,12 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.ollin.core.data.connector.ConnectorError
 import dev.ollin.core.designsystem.component.OllinIcons
 import dev.ollin.core.designsystem.component.OllinTopBar
 import dev.ollin.core.designsystem.component.localized
 import dev.ollin.core.designsystem.theme.Spacing
 import dev.ollin.core.limits.CredentialField
+import dev.ollin.core.network.ConnectorError
 
 @Composable
 fun CredentialsRoute(onBack: () -> Unit, viewModel: CredentialsViewModel = hiltViewModel()) {

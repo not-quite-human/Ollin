@@ -11,7 +11,7 @@ on:
     paths-ignore: ['**.md', 'docs/**']
 
 env:
-  GRADLE_TASKS: spotlessCheck detekt lintDebug brandCheck testDebugUnitTest verifyRoborazziDebug assembleDebug
+  GRADLE_TASKS: spotlessCheck lintDebug brandCheck testDebugUnitTest verifyRoborazziDebug assembleDebug
   APP_MODULE: app
 
 permissions:

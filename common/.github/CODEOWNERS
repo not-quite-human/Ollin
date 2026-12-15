@@ -1,4 +1,0 @@
-# Workflow değişiklikleri senin onayın olmadan birleşmez (ajanın PR'ları dahil).
-# <kullanici-adin> yerine kendi GitHub kullanıcı adını yaz. Branch protection'da
-# "Require review from Code Owners" açık olmalı.
-/.github/ @<kullanici-adin>

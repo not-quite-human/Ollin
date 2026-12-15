@@ -9,7 +9,7 @@
 
 - Three commits on `main` (template import + Claude/CI setup). No Gradle build, no app code, no PRs, no issues.
 - **`Android CI` is already red on `main`** (run on `831ae71`) because `GRADLE_TASKS` runs against a repo with no `gradlew`. Dependabot's Gradle update job fails for the same reason. Both are expected to turn green with Phase 1.
-- `android/.github/` and `common/.github/` + `common/data/` are leftover template copies. They differ from the root `.github/` (older `GRADLE_TASKS`, sample `data.json`). They are inert (GitHub only reads the root `.github/`), but confuse readers and `brandCheck`/search tools. Proposed: delete in a small `chore:` PR (owner decision, see §10).
+- `android/.github/` and `common/.github/` + `common/data/` are leftover template copies. They differ from the root `.github/` (older `GRADLE_TASKS`, sample `data.json`) and are inert (GitHub only reads the root `.github/`). Being deleted in a separate `chore:` PR (decision D4).
 - Repo is **public**; GitHub Pages is not enabled yet (owner TODO §11).
 
 ---
@@ -45,7 +45,7 @@ Versions read from the official Maven repositories (Google Maven `dl.google.com`
 | Ktor client | one of Ktor / Retrofit | 3.6.2 | **Ktor 3.6.2 + OkHttp engine** (see §2) | Maven Central |
 | Tink (Android) | Tink + Keystore | 1.24.0 | 1.24.0 | Maven Central |
 | Spotless | — | 8.12.0 (ktlint 1.8.0) | same | Gradle Plugin Portal / Maven Central |
-| Detekt | — | **1.23.8** stable; 2.0.0 is alpha only | 1.23.8 (risk, see §10 Q1) | Maven Central / Plugin Portal |
+| Detekt | — | **1.23.8** stable (tested with Kotlin 2.0.21 / AGP 8.8.1); only 2.0.0-alpha.8 lists Kotlin 2.5.0 / AGP 9.5.3, and it needs JDK 25 | **Deferred** (decision D1) | Maven Central / Plugin Portal; [detekt compatibility](https://detekt.dev/docs/introduction/compatibility) |
 | Roborazzi | JVM screenshots | 1.82.0 (+ Robolectric 4.18.1) | same | Maven Central |
 
 `androidx.security:security-crypto` is deprecated and is **not** used.
@@ -54,7 +54,7 @@ Versions read from the official Maven repositories (Google Maven `dl.google.com`
 
 1. **Networking: Ktor client 3.x with the OkHttp engine.** Kotlin-first, works directly with kotlinx.serialization, and `MockEngine` makes connector tests cheap. Cloudflare's analytics is GraphQL; a plain POST with a serialized body is enough, no GraphQL client library.
 2. **Secrets: Tink `AndroidKeysetManager` with an Android Keystore master key** (AEAD AES256-GCM), keyset in its own preferences file excluded from backup. Encrypted credential blobs stored in a dedicated DataStore file that is also excluded.
-3. **Detekt 1.23.8**, the last stable line. It may refuse Kotlin 2.5 sources (see Q1). If it does, the fallback needs owner approval because it is a tooling choice in CI's `GRADLE_TASKS`.
+3. **Detekt is deferred** (decision D1). Spotless/ktlint and Android Lint still run.
 4. **Branch naming.** Cloud sessions push to an assigned `claude/…` branch; CLAUDE.md asks for `phase-1-skeleton`. Where the session allows, phase branches follow CLAUDE.md.
 
 ---
@@ -78,7 +78,7 @@ Versions read from the official Maven repositories (Google Maven `dl.google.com`
 :core:designsystem → (Compose, Material 3, Inter, tokens, experimental-API wrappers)
 :core:model     → (pure Kotlin, no Android)
 build-logic/    convention plugins: android-library, android-feature, compose, hilt, room,
-                jvm-library, quality (spotless+detekt), roborazzi; tasks brandCheck, copyLimitsToAssets
+                jvm-library, quality (spotless; detekt later, D1), roborazzi; tasks brandCheck, copyLimitsToAssets
 ```
 
 Connectors are bound into a `Set<Connector>` with Hilt multibindings (`@IntoSet`), so adding one never touches core code. Module names with service names are internal only; nothing user-visible derives from them.
@@ -144,7 +144,7 @@ User-visible text never contains these names except `displayName` on connect/set
 - `GET /client/v4/accounts/{account_id}/pages/projects/{project}/deployments` — Pages Read (or Metadata Read). Fields: `latest_stage.status`, `latest_stage.name`, `created_on`. [List deployments](https://developers.cloudflare.com/api/pages/deployments/methods/list/)
 - `POST …/deployments/{deployment_id}/retry` — Pages Write (Phase 4, confirmed). [Retry](https://developers.cloudflare.com/api/pages/deployments/methods/retry/)
 - Projects list: `GET …/pages/projects`. [List projects](https://developers.cloudflare.com/api/resources/pages/subresources/projects/methods/list/)
-- **Builds used this month:** no counter endpoint found. Estimate = deployments with `created_on` in the current month → `LOCAL_ESTIMATE` (Q3).
+- **Builds used this month:** no counter endpoint found. Estimate = deployments with `created_on` in the current month → `LOCAL_ESTIMATE`, always shown with the "Tahmin / Estimate" badge (decision D2).
 
 ### Cloudflare Workers (serverless)
 - 100,000 requests/day, resets 00:00 UTC; over limit → error 1027 (fail open/closed per route). [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
@@ -159,7 +159,7 @@ User-visible text never contains these names except `displayName` on connect/set
 - Base `https://api.render.com/v1`, Bearer API key.
 - `GET /services`; `POST /services/{id}/deploys` (body `clearCache`); `POST /services/{id}/suspend`; `POST /services/{id}/resume` (both 202). [Create deploy](https://api-docs.render.com/reference/create-deploy), [Suspend](https://api-docs.render.com/reference/suspend-service-1), [Resume](https://api-docs.render.com/reference/resume-service-1)
 - `GET /postgres`, `GET /postgres/{id}` — response has `plan`, `createdAt`, **`expiresAt` ("applies to free tier databases only")** → `ExpiresAt` rule from API. [Retrieve Postgres](https://api-docs.render.com/reference/retrieve-postgres)
-- Instance hours → `LOCAL_ESTIMATE` only if a defensible source exists, otherwise `UNKNOWN` + Billing link (Q5).
+- Instance hours → `UNKNOWN`: limit (750 h) and month-end countdown from config, value "Hizmetin API'si bu veriyi sağlamıyor", button to the Billing page. No estimate (decision D3).
 
 ### Neon (Postgres)
 - Free: 100 projects, 1 GB storage/project (20 GB total), 100 CU-hours/project/month, scale-to-zero after 5 min (cannot disable). [Neon plans](https://neon.com/docs/introduction/plans)
@@ -194,7 +194,7 @@ User-visible text never contains these names except `displayName` on connect/set
 
 - **`copyLimitsToAssets`** (per app/library variant that needs it): copies `rootProject/limits/limits.json` into a generated assets dir registered via the AGP Variant API (`variant.sources.assets.addGeneratedSourceDirectory`), so it is wired to the build without manual `preBuild` dependencies and stays configuration-cache friendly.
 - **`brandCheck`** (root, aggregated into `check`): reads every `displayName` from `limits/limits.json`; scans `**/src/main/res/**` (string values and file names) and `fastlane/metadata/**`, `play/**` case-insensitively; fails with file:line. Has its own unit test with a temp project. No allowlist without owner approval.
-- CI's `GRADLE_TASKS` (`spotlessCheck detekt lintDebug brandCheck testDebugUnitTest verifyRoborazziDebug assembleDebug`) must all resolve from the root. Roborazzi output dir → `src/test/snapshots/`.
+- CI's `GRADLE_TASKS` must all resolve from the root (minus `detekt` once the D1 `ci:` PR lands). Roborazzi output dir → `src/test/snapshots/`.
 - `app/build.gradle.kts` signing/version exactly per `docs/ACTIONS.md` §6 (env vars only).
 
 ## 9. Phases and acceptance
@@ -210,28 +210,35 @@ User-visible text never contains these names except `displayName` on connect/set
 
 Each phase: one PR, CHANGELOG updated, `/phase-report`.
 
+## 9a. Owner decisions (2026-12-15)
+
+- **D1 Detekt: deferred.** No stable Detekt release is listed as compatible with Kotlin 2.5 / AGP 9.5; the only one that is (2.0.0-alpha.8) is an alpha and needs JDK 25 while CI runs JDK 17. Detekt comes back when a stable release supports the project's Kotlin. Because `detekt` is in CI's `GRADLE_TASKS`, Phase 1 includes a separate `ci:` PR that removes it from that line (CODEOWNERS review). No placeholder or no-op `detekt` task, which would fake a passing check.
+- **D2 Pages build count: estimate.** Counted from the deployments list and always labelled "Tahmin / Estimate".
+- **D3 Render instance hours: unknown.** No estimate; limit + countdown + link to the service's Billing page.
+- **D4 Template folders: delete.** `android/` and `common/` removed in their own `chore:` PR.
+
 ## 10. Open questions
 
-1. **Detekt vs Kotlin 2.5.** 1.23.8 is built against an older Kotlin; it may fail on new syntax or need a pinned `kotlin-compiler-embeddable`. If it can't run cleanly: (a) pin detekt's own Kotlin configuration, or (b) use 2.0.0-alpha (breaks "stable only"). Owner decides if (a) fails.
+1. ~~Detekt vs Kotlin 2.5~~ → decided, D1.
 2. **targetSdk 38.** SDK repository lists `android-38`; AGP 9.5 supports up to 37. Stay on 37 until a stable AGP supports 38.
-3. **Pages build counter.** No endpoint returns builds used; estimate from deployments list. Acceptable as "Tahmin"?
+3. ~~Pages build counter~~ → decided, D2.
 4. **Workers AI neurons.** No documented usage query found; ship as limit + countdown + link unless one appears.
-5. **Render instance hours.** No usage API documented. Show `UNKNOWN` + Billing link, or estimate from service state history?
+5. ~~Render instance hours~~ → decided, D3.
 6. **Neon CU-hours.** `compute_time_seconds` is CPU-seconds, not CU-hours; treat as estimate. Storage has no non-deprecated Free source.
 7. **Supabase base URL** not printed on the reference pages read; confirm in the API intro before Phase 3.
 8. **Supabase last activity.** No documented "last activity" field found; inactivity alert may need to start from the last time Ollin saw the project active.
 9. **Gemini key transport.** Docs examples pass `?key=`; confirm the header form (`x-goog-api-key`) in official docs before Phase 3 so the key never sits in a URL.
 10. **Kaggle limits.** GPU/TPU hours, session caps and reset day/time need an official source; until then the config entry stays out (or marked unverified) so `verifiedOn` stays honest.
 11. **DuckDNS subdomain cap.** Not on the spec page; omit the limit unless an official page states it.
-12. **Leftover template folders** (`android/`, `common/`): delete in a `chore:` PR?
+12. ~~Leftover template folders~~ → decided, D4.
 
 ## 11. Owner TODOs (Claude can't do these)
 
 1. **Trademark clearance search** for "Ollin": TÜRKPATENT, TMview, WIPO Global Brand Database, USPTO; Nice classes 9 and 42. Before any store publishing.
 2. GitHub settings from `docs/ACTIONS.md` §7: Pages source = GitHub Actions; workflow permissions = read; branch protection on `main` (PR required, `Android CI / build` required, Code Owners review); allow auto-merge.
-3. Replace `<kullanici-adin>` in `.github/CODEOWNERS` with your GitHub username (in both copies if the template folders stay).
+3. Replace `<kullanici-adin>` in `.github/CODEOWNERS` with your GitHub username.
 4. Before the first release: `release` environment with you as required reviewer + `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`.
 5. Optional `OLLIN_BOT_TOKEN` (this repo only; Contents + Pull requests write) for screenshot PRs.
 6. Turn on Dependabot alerts/security updates, secret scanning, CodeQL default setup.
 7. Phase 3: create test accounts/tokens yourself with the scopes listed in §7; never paste them into the repo or chat.
-8. Answer the open questions in §10 (at least 1, 3, 5, 12) before or during Phase 1.
+8. Answer the remaining open questions in §10 when the related phase starts.

@@ -43,7 +43,7 @@ jobs:
       version: ${{ steps.meta.outputs.version }}
       rel: ${{ steps.meta.outputs.rel }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-data-tools
 
       - id: meta
@@ -97,7 +97,7 @@ jobs:
     outputs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - run: mkdir -p public && cp -R "$DATA_DIR"/. public/
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -111,7 +111,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-data-tools
       - env:
           URL: ${{ needs.deploy.outputs.url }}
@@ -129,7 +129,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - run: |
           git tag -f "$LIVE_TAG" "$GITHUB_SHA"
           git push -f origin "refs/tags/$LIVE_TAG"
@@ -147,7 +147,7 @@ jobs:
       id-token: write
       issues: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 

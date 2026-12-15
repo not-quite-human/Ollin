@@ -89,7 +89,12 @@ fun SettingsScreen(
     val context = LocalContext.current
     var editingUrl by rememberSaveable { mutableStateOf(false) }
     var confirmWipe by rememberSaveable { mutableStateOf(false) }
-    val canLock = remember { BiometricManager.from(context).canAuthenticate(LOCK_AUTHENTICATORS) == BiometricManager.BIOMETRIC_SUCCESS }
+    val canLock =
+        remember {
+            runCatching {
+                BiometricManager.from(context).canAuthenticate(LOCK_AUTHENTICATORS) == BiometricManager.BIOMETRIC_SUCCESS
+            }.getOrDefault(false)
+        }
     Scaffold(topBar = { OllinTopBar(stringResource(R.string.settings_title)) }) { padding ->
         Column(
             Modifier
@@ -125,7 +130,7 @@ fun SettingsScreen(
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_zone)) },
                 supportingContent = { Text(settings.zone.id) },
-                modifier = Modifier.clickable(onClick = onOpenZonePicker),
+                modifier = Modifier.clickable(role = Role.Button, onClick = onOpenZonePicker),
             )
             Text(stringResource(R.string.settings_refresh), style = MaterialTheme.typography.bodyMedium)
             OllinSegmentedChoice(
@@ -148,7 +153,7 @@ fun SettingsScreen(
                     headlineContent = { Text(stringResource(R.string.settings_language)) },
                     supportingContent = { Text(stringResource(R.string.settings_language_summary)) },
                     modifier =
-                        Modifier.clickable {
+                        Modifier.clickable(role = Role.Button) {
                             context.startActivity(
                                 Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null)),
                             )
@@ -165,7 +170,7 @@ fun SettingsScreen(
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_limits_url)) },
                 supportingContent = { Text(settings.limitsUrl ?: stringResource(R.string.settings_limits_url_default)) },
-                modifier = Modifier.clickable { editingUrl = true },
+                modifier = Modifier.clickable(role = Role.Button) { editingUrl = true },
             )
 
             SectionHeader(stringResource(R.string.settings_section_security))
@@ -180,17 +185,17 @@ fun SettingsScreen(
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_wipe), color = MaterialTheme.colorScheme.error) },
                 supportingContent = { Text(stringResource(R.string.settings_wipe_summary)) },
-                modifier = Modifier.clickable { confirmWipe = true },
+                modifier = Modifier.clickable(role = Role.Button) { confirmWipe = true },
             )
 
             SectionHeader(stringResource(R.string.settings_section_about))
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_about)) },
-                modifier = Modifier.clickable(onClick = onOpenAbout),
+                modifier = Modifier.clickable(role = Role.Button, onClick = onOpenAbout),
             )
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_licenses)) },
-                modifier = Modifier.clickable(onClick = onOpenLicenses),
+                modifier = Modifier.clickable(role = Role.Button, onClick = onOpenLicenses),
             )
         }
     }

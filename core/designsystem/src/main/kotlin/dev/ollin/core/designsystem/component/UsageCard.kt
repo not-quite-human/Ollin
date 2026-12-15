@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.ollin.core.designsystem.theme.Spacing
@@ -61,6 +62,7 @@ fun UsageCard(
                     .padding(Spacing.l)
                     .clearAndSetSemantics {
                         contentDescription = state.spokenSummary
+                        stateDescription = state.valueText
                         state.progress?.let { progressBarRangeInfo = ProgressBarRangeInfo(it.coerceIn(0f, 1f), 0f..1f) }
                     },
                 verticalArrangement = Arrangement.spacedBy(Spacing.s),

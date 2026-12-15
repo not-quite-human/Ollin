@@ -1,12 +1,12 @@
 package dev.ollin.feature.settings
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.OutlinedTextField
@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.ollin.core.data.settings.availableZones
@@ -74,7 +75,12 @@ fun ZonePickerScreen(selected: ZoneId, onBack: () -> Unit, onSelect: (ZoneId) ->
                             } else {
                                 null
                             },
-                        modifier = Modifier.clickable { onSelect(zone) },
+                        modifier =
+                            Modifier.selectable(
+                                selected = zone == selected,
+                                role = Role.RadioButton,
+                                onClick = { onSelect(zone) },
+                            ),
                     )
                 }
             }

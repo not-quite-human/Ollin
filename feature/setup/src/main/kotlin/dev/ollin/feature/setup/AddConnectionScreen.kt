@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.ollin.core.designsystem.component.OllinIcons
@@ -52,7 +53,7 @@ fun AddConnectionScreen(groups: Map<Category, List<ConnectorConfig>>, onOpenGuid
                     ListItem(
                         leadingContent = { Icon(painterResource(OllinIcons.category(category)), contentDescription = null) },
                         headlineContent = { Text(connector.displayName) },
-                        modifier = Modifier.clickable { onOpenGuide(connector.id) },
+                        modifier = Modifier.clickable(role = Role.Button) { onOpenGuide(connector.id) },
                     )
                 }
             }

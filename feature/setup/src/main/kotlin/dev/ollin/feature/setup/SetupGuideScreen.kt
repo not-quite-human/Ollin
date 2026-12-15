@@ -161,9 +161,9 @@ private fun StepCard(number: Int, step: SetupStep, done: Boolean, onStepDone: (S
                     Modifier
                         .fillMaxWidth()
                         .toggleable(done, role = Role.Checkbox) { onStepDone(step.id, it) }
-                        .clearAndSetSemantics { contentDescription = spoken },
+                        .semantics { contentDescription = spoken },
             ) {
-                Checkbox(checked = done, onCheckedChange = null)
+                Checkbox(checked = done, onCheckedChange = null, modifier = Modifier.clearAndSetSemantics {})
                 Text("$number. $title", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = Spacing.s))
             }
             Text(localized(step.body), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = Spacing.xs))

@@ -4,6 +4,13 @@ All notable changes to Ollin. Releases are created by `.github/workflows/android
 
 ## [Unreleased]
 
+### Phase 6 – Polish (2026-12-15)
+
+- Accessibility pass: `AccessibilityScanTest` scans every screen for labelled controls, 48 dp touch targets, headings, toggle/radio roles, merged usage-card semantics, progress ranges and absence of live regions; `ContrastTest` verifies ≥ 4.5:1 text contrast across all light/dark × standard/medium/high fixed palettes.
+- Accessibility fixes: setup-step checkboxes keep their toggle state/role/action, zone picker exposes selected radio state, clickable settings/add rows have button roles, usage cards expose `stateDescription`, About has a heading.
+- R8 keep rules for kotlinx.serialization, Hilt/Dagger, Room, WorkManager/Hilt workers, Glance, Tink and Ktor/OkHttp; verify with `./gradlew :app:assembleRelease`.
+- README: setup, architecture/module map, adding a connector, updating limits, accessibility/quality/security notes, disclaimer and author.
+
 ### Phase 5 – Alerts and widget (2026-12-15)
 
 - Alert rules: 80% and 95% of a limit, expiry within 3 days, inactivity pause within 2 days, rejected credentials. Each condition notifies once while it holds and again only after it clears and comes back.

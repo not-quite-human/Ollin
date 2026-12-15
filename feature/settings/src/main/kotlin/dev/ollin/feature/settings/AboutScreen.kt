@@ -12,6 +12,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import dev.ollin.core.designsystem.component.OllinTopBar
 import dev.ollin.core.designsystem.theme.Spacing
 
@@ -28,7 +30,7 @@ fun AboutScreen(versionName: String, onBack: () -> Unit) {
                 .padding(Spacing.screenMargin),
             verticalArrangement = Arrangement.spacedBy(Spacing.l),
         ) {
-            Text("Ollin", style = MaterialTheme.typography.headlineSmall)
+            Text("Ollin", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
             Text(stringResource(R.string.about_author), style = MaterialTheme.typography.bodyMedium)
             Text(stringResource(R.string.about_version, versionName), style = MaterialTheme.typography.bodyMedium)
             Text(stringResource(R.string.about_privacy), style = MaterialTheme.typography.bodyMedium)

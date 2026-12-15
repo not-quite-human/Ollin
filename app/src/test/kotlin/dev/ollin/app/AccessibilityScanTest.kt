@@ -112,8 +112,13 @@ class AccessibilityScanTest {
                 if (!textInput && text.isBlank() && description.isBlank()) {
                     problems += "Clickable node has no label: ${describe(node)}"
                 }
-                if (node.size.width < minTarget || node.size.height < minTarget) {
-                    problems += "Touch target ${node.size.width}x${node.size.height}px < 48dp: ${describe(node)}"
+                // Material 3 controls draw at 40 dp but reserve a 48 dp slot on the same layout node
+                // (minimumInteractiveComponentSize), and touches anywhere in that slot reach them.
+                // Measure the reserved slot, not just the drawn bounds.
+                val width = maxOf(node.size.width, node.layoutInfo.width)
+                val height = maxOf(node.size.height, node.layoutInfo.height)
+                if (width < minTarget || height < minTarget) {
+                    problems += "Touch target ${width}x${height}px < 48dp: ${describe(node)}"
                 }
             }
             if (node.config.getOrNull(SemanticsProperties.LiveRegion) != null) {

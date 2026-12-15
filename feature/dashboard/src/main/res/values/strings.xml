@@ -3,4 +3,23 @@
     <string name="dashboard_title">Overview</string>
     <string name="dashboard_empty_title">Nothing connected yet</string>
     <string name="dashboard_empty_body">Add a service to see its usage, limits and reset times here.</string>
+    <string name="dashboard_add">Add a service</string>
+    <string name="dashboard_section_usage">Usage, closest to the limit first</string>
+    <string name="dashboard_value_of_limit">%1$s / %2$s</string>
+    <string name="dashboard_limit_only">Limit: %1$s</string>
+    <string name="dashboard_not_refreshed">Limit: %1$s · not refreshed yet</string>
+    <string name="dashboard_not_available">The service\'s API doesn\'t provide this</string>
+    <string name="dashboard_varies">The limit varies; check the service\'s page</string>
+    <string name="dashboard_resets_in">Resets in %1$s (%2$s)</string>
+    <string name="dashboard_expires_in">Expires in %1$s (%2$s)</string>
+    <string name="dashboard_pauses_in">Pauses in %1$s (%2$s)</string>
+    <string name="dashboard_expired">Expired (%1$s)</string>
+    <string name="dashboard_spoken">%1$s, %2$s, %3$s, %4$s</string>
+    <string name="dashboard_spoken_percent">%1$d percent</string>
+    <string name="dashboard_more">More options for %1$s</string>
+    <string name="dashboard_delete">Remove connection</string>
+    <string name="dashboard_delete_title">Remove \"%1$s\"?</string>
+    <string name="dashboard_delete_body">This removes the connection and its saved progress from this device. Nothing changes on the service itself.</string>
+    <string name="dashboard_delete_confirm">Remove</string>
+    <string name="dashboard_cancel">Cancel</string>
 </resources>

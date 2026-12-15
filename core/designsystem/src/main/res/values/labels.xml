@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_static_hosting">Static hosting</string>
+    <string name="category_serverless">Serverless functions</string>
+    <string name="category_web_service">Web services</string>
+    <string name="category_postgres">Postgres database</string>
+    <string name="category_ai_api">AI API</string>
+    <string name="category_gpu_notebook">GPU notebooks</string>
+    <string name="category_dynamic_dns">Dynamic DNS</string>
+    <string name="category_cloud_credits">Cloud credits</string>
+
+    <string name="source_api">API</string>
+    <string name="source_estimate">Estimate</string>
+    <string name="source_manual">Manual</string>
+    <string name="source_unknown">Unknown</string>
+
+    <string name="level_warning">Over 80% used</string>
+    <string name="level_critical">Very close to the limit</string>
+
+    <plurals name="unit_build"><item quantity="one">build</item><item quantity="other">builds</item></plurals>
+    <plurals name="unit_request"><item quantity="one">request</item><item quantity="other">requests</item></plurals>
+    <plurals name="unit_neuron"><item quantity="one">neuron</item><item quantity="other">neurons</item></plurals>
+    <plurals name="unit_hour"><item quantity="one">hour</item><item quantity="other">hours</item></plurals>
+    <plurals name="unit_cu_hour"><item quantity="one">CU-hour</item><item quantity="other">CU-hours</item></plurals>
+    <plurals name="unit_project"><item quantity="one">project</item><item quantity="other">projects</item></plurals>
+    <plurals name="unit_gigabyte"><item quantity="one">GB</item><item quantity="other">GB</item></plurals>
+    <plurals name="unit_megabyte"><item quantity="one">MB</item><item quantity="other">MB</item></plurals>
+    <plurals name="unit_day"><item quantity="one">day</item><item quantity="other">days</item></plurals>
+    <plurals name="unit_count"><item quantity="one">item</item><item quantity="other">items</item></plurals>
+</resources>

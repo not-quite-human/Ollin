@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_add_title">Hizmet ekle</string>
+    <string name="setup_add_intro">Neyi izlemek istediğini seç. Kayıt her zaman hizmetin kendi sitesinde yapılır.</string>
+    <string name="setup_back">Geri</string>
+    <string name="setup_connect_title">Ollin ile %1$s hesabını bağla</string>
+    <string name="setup_verified">Limitler %1$s tarihinde doğrulandı</string>
+    <string name="setup_verified_old">Limitler %1$s tarihinde doğrulandı. Bu 90 günden eski; değişiklik için hizmetin sayfasına bak.</string>
+    <string name="setup_steps">Adımlar</string>
+    <string name="setup_open_link">Sayfayı aç</string>
+    <string name="setup_scopes">Anahtar izinleri</string>
+    <string name="setup_scopes_intro">Anahtara yalnızca şu izinleri ver:</string>
+    <string name="setup_no_api">Bu hizmet için Ollin\'in okuyabileceği bir API yok. Ollin limitlerini ve sıfırlanma zamanlarını gösterir.</string>
+    <string name="setup_nickname">Takma ad</string>
+    <string name="setup_nickname_hint">Panoda hizmet adı yerine bu görünür, ör. \"Portfolyo sitem\".</string>
+    <string name="setup_add_connection">Bağlantıyı ekle</string>
+    <string name="setup_card_note">Kayıt sırasında ödeme kartı isteniyor.</string>
+    <string name="setup_step_done">%1$s, tamamlandı</string>
+    <string name="setup_step_not_done">%1$s, tamamlanmadı</string>
+</resources>

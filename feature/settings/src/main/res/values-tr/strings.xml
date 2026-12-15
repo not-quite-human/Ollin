@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_back">Geri</string>
+    <string name="settings_section_appearance">Görünüm</string>
+    <string name="settings_dynamic_color">Duvar kâğıdı renklerini kullan</string>
+    <string name="settings_dynamic_color_summary">Kapalıyken Ollin\'in sakin grafit renkleri kullanılır.</string>
+    <string name="settings_contrast">Kontrast</string>
+    <string name="settings_contrast_standard">Standart</string>
+    <string name="settings_contrast_medium">Orta</string>
+    <string name="settings_contrast_high">Yüksek</string>
+    <string name="settings_section_time">Zaman ve yenileme</string>
+    <string name="settings_zone">Saat dilimi</string>
+    <string name="settings_refresh">Arka planda yenileme</string>
+    <string name="settings_refresh_hours">%1$d sa</string>
+    <string name="settings_section_language">Dil</string>
+    <string name="settings_language">Uygulama dili</string>
+    <string name="settings_language_summary">Ollin için sistem dil ayarlarını açar.</string>
+    <string name="settings_language_follow_device">Cihazının dilini kullanır.</string>
+    <string name="settings_section_data">Limit verisi</string>
+    <string name="settings_limits_url">Limit güncelleme adresi</string>
+    <string name="settings_limits_url_default">Yerleşik varsayılan</string>
+    <string name="settings_limits_url_hint">Yerleşik varsayılanı kullanmak için boş bırak. Yalnızca https adresleri kabul edilir.</string>
+    <string name="settings_limits_url_error">Adres https:// ile başlamalı</string>
+    <string name="settings_save">Kaydet</string>
+    <string name="settings_cancel">Vazgeç</string>
+    <string name="settings_section_about">Hakkında</string>
+    <string name="settings_about">Ollin hakkında</string>
+    <string name="settings_licenses">Lisanslar</string>
+    <string name="settings_zone_search">Saat dilimi ara</string>
+    <string name="about_title">Hakkında</string>
+    <string name="about_author">Geliştiren: Tuğra Çimen</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_privacy">Ollin sunucusu, analitik ya da reklam yok. Ollin yalnızca bağladığın hizmetlerle ve limit adresiyle konuşur. Anahtarlar bu cihazda şifreli saklanır.</string>
+    <string name="about_disclaimer">Ollin, Tuğra Çimen tarafından geliştirilen bağımsız bir uygulamadır. Bahsedilen hiçbir hizmetle bağlantılı değildir; bu hizmetler tarafından onaylanmamış veya desteklenmemektedir. Tüm ticari markalar sahiplerine aittir.</string>
+    <string name="licenses_title">Lisanslar</string>
+    <string name="licenses_font">Inter yazı tipi, SIL Open Font License 1.1</string>
+    <string name="licenses_icons">Material Symbols, Apache License 2.0</string>
+    <string name="licenses_libraries">Kütüphaneler</string>
+</resources>

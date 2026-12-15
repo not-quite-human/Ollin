@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_tagline">Projelerin, tek akışta.</string>
+    <string name="nav_dashboard">Genel bakış</string>
+    <string name="nav_settings">Ayarlar</string>
 </resources>

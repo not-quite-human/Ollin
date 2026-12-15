@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboard_title">Genel bakış</string>
+    <string name="dashboard_empty_title">Henüz bağlantı yok</string>
+    <string name="dashboard_empty_body">Kullanımını, limitlerini ve sıfırlanma zamanlarını burada görmek için bir hizmet ekle.</string>
+</resources>

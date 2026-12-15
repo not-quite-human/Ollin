@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.ollin.android.application)
     alias(libs.plugins.ollin.android.compose)
+    alias(libs.plugins.ollin.hilt)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -44,5 +46,12 @@ android {
 dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:limits"))
+    implementation(project(":core:data"))
+    implementation(project(":feature:dashboard"))
+    implementation(project(":feature:settings"))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.compose.material3.navigationSuite)
+    implementation(libs.kotlinx.serialization.json)
 }

@@ -37,6 +37,8 @@ internal fun Project.configureKotlinAndroid(extension: CommonExtension) {
     }
     tasks.withType<Test>().configureEach {
         systemProperty("ollin.repoRoot", rootProject.projectDir.absolutePath)
+        // Hilt and KSP generate test sources in modules that have no tests yet.
+        failOnNoDiscoveredTests.set(false)
     }
     dependencies {
         add("testImplementation", libs.lib("junit"))
